@@ -32,7 +32,9 @@
   --extra-burgundy:#8b0000;
 }
 *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
-html,body{height:100%}
+html,body{background-color:#1d090d!important}
+html{min-height:100%;height:auto}
+body{height:auto!important;min-height:100vh;background-image:linear-gradient(180deg,#111517 0%,#111517 38%,#211316 62%,#351116 82%,#1d090d 100%);background-repeat:no-repeat;background-size:100% 100%}
 body{
   background:
     radial-gradient(ellipse at 20% 10%, rgba(212,175,55,.06), transparent 55%),
@@ -1697,6 +1699,101 @@ header{
   .modal-nav-btn i{font-size:9px}
   .selected-nominee-avatar{width:56px;height:56px}
 }
+/* Северный зал — камень, железо и бронза. */
+:root{--gold:#ba9764;--gold-light:#eee4d0;--gold-bright:#dfbd83;--gold-dark:#c0aa8a;--brown-dark:#111517;--crystal-1:#a8b8be}
+body{background:#111517;color:#eee4d0;font-family:Georgia,serif}
+body::before{background:repeating-linear-gradient(115deg,transparent 0 100px,#ffffff02 100px 101px);animation:none}
+body::after{color:#c7b69806;animation:none;font-family:Georgia,serif}
+header{background:#111517f5;border-bottom:1px solid #635746;backdrop-filter:none;padding:16px 32px}
+.logo,.hero h1{-webkit-text-fill-color:#eee4d0;background:none;filter:none;text-shadow:none;animation:none;font-family:Georgia,serif;font-weight:700}
+.logo{font-size:23px;letter-spacing:3px}
+.hero{min-height:95svh;background:linear-gradient(140deg,#29303470,transparent 65%);padding-top:150px}
+.hero h1{font-size:clamp(42px,8.4vw,112px);letter-spacing:clamp(1px,.5vw,8px);line-height:1.1}
+.hero-title-wrap{gap:16px;max-width:100%}
+.hero-decoration{color:#ba9764;font-size:24px;letter-spacing:18px;animation:fadeUp .7s both;text-shadow:none}
+.hero-decoration::after{content:'ᚠ ᚨ ᚱ ᛟ';display:block;margin:24px 0;font-size:20px}
+.hero-feather,.feather-icon,.king-crystals,.crown-rings{display:none!important}
+.hero p{font-size:20px;font-style:normal;color:#d5cec0;line-height:1.6;max-width:590px;margin-bottom:32px;text-shadow:none}
+.hero p::before{content:'ЗАЛ СЛАВЫ СООБЩЕСТВА';display:block;color:#ba9764;font-size:12px;letter-spacing:4px;margin-bottom:16px}
+button,.nomination-card,.nominee-card,.modal-content,.countdown-wrap,.vote-dates,.profile-menu,.online-counter,.toast{border-radius:2px!important;box-shadow:none!important;text-shadow:none!important}
+button{min-height:44px;font-family:Georgia,serif!important;font-size:13px!important;letter-spacing:1px!important;transition:background .2s,transform .2s!important;animation:none!important}
+button::before,button::after{display:none!important}
+button:focus-visible,.nomination-card:focus-visible{outline:3px solid #dfbd83;outline-offset:4px}
+button:disabled{opacity:.55;cursor:wait}
+.vote-main-btn{background:#c6a474;border:1px solid #dfbd83;padding:18px 32px;color:#111517}
+.vote-main-btn:hover{background:#dfbd83;transform:translateY(-2px)}
+.online-counter,.auth-btn{background:#202528;color:#eee4d0;border:1px solid #655b4b;min-height:44px}
+.online-counter::before,.online-counter::after{display:none}
+.profile-menu{background:#1c2225;border:1px solid #73634d}
+.profile-email,.logout-confirm-sub{color:#c5bbab;font-size:14px}
+.countdown-wrap{background:transparent;border:0;border-top:1px solid #605746;border-bottom:1px solid #605746;padding:24px 32px;animation:none;margin:16px 0 24px}
+.countdown-wrap::before,.countdown-wrap::after{display:none}
+.cd-num{-webkit-text-fill-color:#eee4d0;background:none;filter:none;font-family:Georgia,serif;font-size:clamp(28px,4vw,48px)}
+.cd-cap,.countdown-label{color:#c8bda9;text-shadow:none;font-family:Georgia,serif}
+.cd-sep{animation:none;text-shadow:none;color:#8f7b5e}
+.vote-dates{border:0;background:none;font-size:13px;color:#ba9764;animation:none;padding:8px;letter-spacing:2px;margin-bottom:16px}
+.container{max-width:1200px;padding:80px 24px 0}
+.section-title{font-family:Georgia,serif;font-size:clamp(24px,3vw,36px);letter-spacing:2px;text-shadow:none;margin-bottom:40px}
+.section-title::before{content:'ᛏ — ᛟ — ᛏ';color:#ba9764;text-shadow:none;animation:none;font-size:16px;letter-spacing:10px;margin-bottom:20px}
+.section-title::after{background:#746047;box-shadow:none;animation:none;width:64px}
+.king-section{padding:0 0 64px;margin-bottom:40px}
+.king-section::before,.king-card::before{display:none}
+.nomination-card,.nomination-card.king-card{background:linear-gradient(140deg,#292f31,#181d1f);border:1px solid #766349;border-top:3px solid #ba9764;animation:none;transition:transform .2s,border-color .2s;box-shadow:none;padding:32px 20px;min-height:230px}
+.nomination-card.king-card{max-width:520px;padding:40px}
+.nomination-card:hover,.nomination-card.king-card:hover{transform:translateY(-4px);background:#2d3335;box-shadow:none;border-color:#dfbc85}
+.nomination-card::before,.nomination-card::after{display:none}
+.nomination-card h3,.king-card h3{font-family:Georgia,serif;color:#eee4d0;text-shadow:none;letter-spacing:1px;font-size:20px}
+.king-card>i{font-size:60px;text-shadow:none!important;animation:none!important;color:#c6a474!important}
+.king-label{font-family:Georgia,serif;letter-spacing:3px;color:#c6a474;animation:none;text-shadow:none}
+.nom-icon{filter:none!important;width:60px;height:60px;animation:none!important}
+.nominations-grid{gap:24px;margin-bottom:0}
+.nomination-card.has-selection h3{display:block;font-size:14px;color:#c3b49e;margin-bottom:16px}
+.selected-nominee-avatar,.nominee-avatar,.nominee-avatar img,.auth-mini-avatar,.profile-avatar{border-radius:3px!important;box-shadow:none!important;animation:none!important}
+.selected-nominee-name{font-family:Georgia,serif;font-size:16px;color:#eee4d0;text-shadow:none}
+.extra-section{isolation:isolate;margin:0;padding:160px 0 100px;background:none;border:0;box-shadow:none;border-radius:0}
+.extra-section:hover{border:0;box-shadow:none}
+.extra-section::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:linear-gradient(180deg,#11151700 0%,#291516 24%,#411416 65%,#260b0e 100%);pointer-events:none}
+.extra-section .nomination-card{background:#230e11;border-color:#844039;border-top-color:#bd7860;box-shadow:none}
+.extra-section .nomination-card:hover{background:#391418;border-color:#dba18a;box-shadow:none}
+.extra-section .section-title,.extra-section .nomination-card h3{color:#efcfba;text-shadow:none}
+.extra-section .section-title::before{content:'ᚦ — ᚱ — ᚦ';color:#dba18a;text-shadow:none}
+.extra-section .section-title::after{background:#ac6555;box-shadow:none}
+.modal-overlay{background:rgba(5,8,9,.96);backdrop-filter:blur(3px)}
+.modal-content,.modal-overlay.extra-theme .modal-content{position:relative;z-index:1;background:#191f22;border:1px solid #a18a65;border-top:4px solid #c6a474;max-width:980px;width:calc(100% - 32px);padding:32px;max-height:92dvh;box-shadow:none;overflow:hidden}
+.modal-content::before{display:none}
+.modal-overlay.extra-theme .modal-content{background:#270e12;border-color:#a65c50}
+.modal-title,.modal-title.king-title,.modal-overlay.extra-theme .modal-title{font-family:Georgia,serif;font-size:28px;color:#eee4d0;text-shadow:none;animation:none;letter-spacing:1px;margin-bottom:24px}
+.modal-description{font-size:16px;font-style:normal;margin:0 auto 24px;color:#d4caba}
+.modal-subtitle,.modal-overlay.extra-theme .modal-subtitle,.modal-nav-info{color:#c5b59d;font-size:13px;font-style:normal}
+.nominees-list{min-height:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:4px 12px 4px 4px;align-items:start}
+.nominee-card,.modal-overlay.extra-theme .nominee-card{background:#22292c;border:1px solid #675d4d;padding:16px;min-height:250px;overflow:visible;flex-shrink:0;animation:cardIn .25s both}
+.modal-overlay.extra-theme .nominee-card{background:#35151a;border-color:#80443e}
+.nominee-card:hover,.modal-overlay.extra-theme .nominee-card:hover{transform:translateY(-2px);box-shadow:none;border-color:#c6a474}
+.nominee-card::after{display:none}
+.nominee-card.chosen,.nominee-card.king-nominee.chosen,.modal-overlay.extra-theme .nominee-card.chosen{background:#353529;border-color:#dfbd83;box-shadow:none;animation:none}
+.nominee-card.locked{opacity:.6;filter:none;transform:none}
+.nominee-avatar{width:88px;height:88px;border:1px solid #b4976e;background:#514535;transform:none!important;position:relative;overflow:hidden}.nominee-avatar.image-unavailable{display:grid;place-items:center;background:linear-gradient(145deg,#402226,#191f22);color:#d0ac75}.nominee-avatar.image-unavailable::after{content:'ᚠ';position:absolute;inset:0;display:grid;place-items:center;font:32px Georgia,serif;opacity:.8;pointer-events:none}.nominee-avatar.image-unavailable img{display:none!important}
+.nominee-name,.game-card .nominee-name{font-family:Georgia,serif;font-size:16px;line-height:1.4;color:#eee4d0;margin-bottom:16px}
+.game-card .nominee-avatar.game-banner{border-radius:2px;box-shadow:none;flex-shrink:0}
+.vote-action-btn,.vote-confirm-btn,.modal-nav-btn,.vote-action-btn.cancel-btn{background:#c6a474!important;color:#15191b!important;border:1px solid #cfb181!important;box-shadow:none;min-height:44px}
+.modal-overlay.extra-theme .vote-action-btn{background:#d3a08a!important;border-color:#d3a08a!important;color:#201013!important}
+.modal-nav-btn.prev-btn{background:transparent!important;color:#e6d8c2!important}
+.modal-nav-info{opacity:1}
+.close-modal{width:44px;height:44px;top:4px;right:4px;display:grid;place-items:center;color:#e5d2b4;font-size:30px;cursor:pointer}
+.toast{background:#c6a474;color:#15191b;font-family:Georgia,serif;font-size:16px;max-width:540px;line-height:1.5}
+.toast.error{background:#49161b;color:#ffe4d9;border-color:#ce8a7b}
+.toast.info,.toast.success{background:#d4bc95;color:#15191b}
+.feather,.sparkle,.crystal-particle,.ripple{display:none}
+@media(max-width:700px){header{padding:12px 16px;flex-wrap:wrap}.logo{font-size:18px}.logo-wrap{width:100%;justify-content:center}.header-actions{width:100%;justify-content:space-between}.auth-btn{max-width:245px}.auth-btn #auth-btn-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hero{padding:160px 16px 48px;min-height:850px}.hero-title-wrap{gap:0}.hero h1{font-size:43px;letter-spacing:0}.hero p{font-size:18px}.hero-decoration{font-size:20px}.container{padding:64px 16px 0}.nominations-grid{gap:12px}.nomination-card{padding:24px 12px;min-height:200px;aspect-ratio:auto}.nomination-card h3{font-size:17px}.section-title{font-size:24px;letter-spacing:1px}.extra-section{padding:120px 0 64px}.modal-content,.modal-overlay.extra-theme .modal-content{width:calc(100% - 16px);padding:40px 12px 16px;max-height:96dvh}.modal-title{font-size:24px!important}.nominees-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 6px 2px 2px}.nominee-card{padding:12px 8px;min-height:250px}.nominee-name,.game-card .nominee-name{font-size:14px}.modal-description{font-size:15px}.countdown-wrap{padding:20px 12px}.countdown-label{font-size:10px;letter-spacing:1px}.cd-block{min-width:48px}.modal-nav-info{font-size:12px}.profile-menu{min-width:260px}.vote-main-btn{padding:16px 24px;font-size:14px!important}}
+/* Northern hall surface: squared iron-and-wood panels with a full-height EXTRA transition. */
+body{background:linear-gradient(180deg,#111517 0%,#111517 48%,#211316 72%,#351116 88%,#1d090d 100%)}
+.extra-section{border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.extra-section::before{top:-2px;bottom:-200px;background:linear-gradient(180deg,#111517 0%,#291516 24%,#411416 68%,#260b0e 100%)}
+.extra-section .nomination-card{border-radius:2px!important}
+.nomination-card,.modal-content,.nominee-card,.countdown-wrap,.vote-dates,.online-counter,.auth-btn,.profile-menu{border-radius:2px!important}
+.hero h1{animation:heroRuneBreath 8s ease-in-out infinite alternate}
+@media(max-width:700px){.extra-section{padding-top:48px!important}.extra-section::before{bottom:-120px}.modal-overlay{padding:8px;align-items:center;z-index:1000}.modal-content,.modal-overlay.extra-theme .modal-content{position:relative;z-index:1;max-height:calc(100dvh - 16px);width:100%;margin:auto;padding:42px 12px 14px;overflow-y:auto;overscroll-behavior:contain}.nominees-list{max-height:min(54dvh,520px);overflow-y:auto;overscroll-behavior:contain;align-content:start;grid-auto-rows:minmax(0,auto);padding:4px}.nominee-card{min-height:210px}.modal-nav{position:sticky;bottom:-14px;background:#191f22;padding:10px 0 0;z-index:2}.modal-overlay.extra-theme .modal-nav{background:#270e12}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -1716,9 +1813,6 @@ header{
       <span class="online-num" id="online-count">—</span>
       <span class="online-label">ОНЛАЙН</span>
     </div>
-    <button class="zv-club-btn" type="button" onclick="showZvClubConfirm()">
-      <i class="fa-solid fa-shield-halved"></i> ZV-CLUB
-    </button>
     <button class="auth-btn" id="google-login-btn" type="button" onclick="onAuthClick()">
       <i class="fa-brands fa-google" id="auth-icon"></i>
       <span id="auth-btn-text">Войти через Google</span>
@@ -1726,7 +1820,7 @@ header{
     </button>
     <div class="profile-menu" id="profile-menu">
       <div class="profile-header">
-        <img class="profile-avatar" id="profile-avatar" src="" alt="">
+        <img class="profile-avatar" id="profile-avatar" alt="" hidden>
         <div class="profile-info">
           <div class="profile-name" id="profile-name">—</div>
           <div class="profile-email" id="profile-email">—</div>
@@ -1739,7 +1833,6 @@ header{
   </div>
 </header>
 
-<button class="mascot-btn" id="mascot-btn" type="button" onclick="mascotClick()" title="Нажми меня!">ZV</button>
 
 <section class="hero">
   <div class="hero-decoration">❈ ✦ ❈</div>
@@ -1785,7 +1878,7 @@ header{
       <i class="fa-solid fa-crown"></i>
       <h3>ZV KING</h3>
       <div class="selected-nominee-mini">
-        <img class="selected-nominee-avatar" src="" alt="">
+        <img class="selected-nominee-avatar" alt="" hidden>
         <div class="selected-nominee-name"></div>
       </div>
     </div>
@@ -1801,7 +1894,7 @@ header{
         <path d="M20 8l-6-4M44 8l6-4" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <h3>Фейл года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-Роблоксергода" onclick="openNomination('Роблоксер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1811,7 +1904,7 @@ header{
         <path d="M22 44c0-6 4-10 10-10s10 4 10 10" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
       <h3>Роблоксер года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-Харизмагода" onclick="openNomination('Харизма года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1819,7 +1912,7 @@ header{
         <path d="M32 14l3 9 9 1-7 6 2 10-7-5-7 5 2-10-7-6 9-1z" fill="#d4af37" opacity=".3"/>
       </svg>
       <h3>Харизма года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-Майнкрафтергода" onclick="openNomination('Майнкрафтер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1837,7 +1930,7 @@ header{
         <rect x="32" y="11" width="8" height="2" fill="#ffd700" opacity=".8"/>
       </svg>
       <h3>Майнкрафтер года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-КСергода" onclick="openNomination('КСер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1847,7 +1940,7 @@ header{
         <path d="M14 14l6 6M50 14l-6 6M14 50l6-6M50 50l-6-6" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <h3>КСер года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-Мультигеймергода" onclick="openNomination('Мультигеймер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1856,7 +1949,7 @@ header{
         <circle cx="44" cy="32" r="2.5" fill="#d4af37"/><circle cx="50" cy="37" r="2.5" fill="#d4af37"/>
       </svg>
       <h3>Мультигеймер года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-Играгода" onclick="openNomination('Игра года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1868,7 +1961,7 @@ header{
         <path d="M32 15l1.5 4 4 .5-3 2.5.8 4-3.3-2-3.3 2 .8-4-3-2.5 4-.5z" fill="#ffd700"/>
       </svg>
       <h3>Игра года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
     <div class="nomination-card" id="card-Активгода" onclick="openNomination('Актив года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1876,7 +1969,7 @@ header{
         <path d="M36 4L14 36h14l-4 24 26-34H36l4-22z" fill="#d4af37" opacity=".3"/>
       </svg>
       <h3>Актив года</h3>
-      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
     </div>
   </div>
 
@@ -1891,7 +1984,7 @@ header{
           <path d="M10 10l6 6M54 10l-6 6" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
         </svg>
         <h3>AFK года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
       </div>
       <div class="nomination-card" id="card-Ботгода" onclick="openNomination('Бот года')">
         <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1902,7 +1995,7 @@ header{
           <circle cx="32" cy="10" r="2" fill="#e67e22"/>
         </svg>
         <h3>Бот года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
       </div>
       <div class="nomination-card" id="card-Роблоксрежимгода" onclick="openNomination('Роблокс-режим года')">
         <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1912,7 +2005,7 @@ header{
           <path d="M28 54h8M32 48v6" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
         <h3>Роблокс-режим года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
       </div>
       <div class="nomination-card" id="card-Тиктокергода" onclick="openNomination('Тик токер года')">
         <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
@@ -1921,7 +2014,7 @@ header{
           <path d="M32 14c2 6 6 8 10 8" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
         </svg>
         <h3>Тик токер года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
       </div>
     </div>
   </div>
@@ -1958,16 +2051,6 @@ header{
   </div>
 </div>
 
-<div class="modal-overlay zv-club-confirm" id="zv-club-modal" onclick="handleModalBg(event,'zv-club-modal')">
-  <div class="modal-content">
-    <i class="fa-solid fa-shield-halved zv-club-confirm-icon"></i>
-    <div class="zv-club-confirm-text">Вы хотите перейти на сайт <b>❈ ZV-CLUB ❈</b>?</div>
-    <div class="zv-club-confirm-actions">
-      <button class="btn-go" type="button" onclick="goToZvClub()"><i class="fa-solid fa-arrow-up-right-from-square"></i> ПЕРЕЙТИ</button>
-      <button class="btn-back" type="button" onclick="closeModal('zv-club-modal')"><i class="fa-solid fa-arrow-left"></i> НАЗАД</button>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toast"></div>
 
@@ -2086,14 +2169,28 @@ function getSessionId(){
 }
 const SESSION_ID = getSessionId();
 
-async function callAPI(action, params){
-  params = params || {};
-  try{
-    const body = JSON.stringify({ action, params, t: Date.now() });
-    const res = await fetch(SHEETS_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, redirect: "follow" });
-    const text = await res.text();
-    try { return JSON.parse(text); } catch(e){ return { ok:false, error:"bad json: " + text.slice(0,200) }; }
-  }catch(e){ console.error("callAPI error:", e); return { ok:false, error:String(e) }; }
+// Ответ через iframe: без CORS-зависимости от перенаправления Google.
+let googleCredential = '';
+function callAPI(action, params = {}){
+  return new Promise(resolve => {
+    const requestId='zv_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+    const frame=document.createElement('iframe');frame.name=requestId;frame.hidden=true;
+    const form=document.createElement('form');form.method='POST';form.action=SHEETS_API;form.target=requestId;form.hidden=true;
+    const values={payload:JSON.stringify({action,params:{...params,credential:googleCredential},requestId}),origin:location.origin};
+    Object.entries(values).forEach(([name,value])=>{const input=document.createElement('input');input.name=name;input.value=value;form.appendChild(input);});
+    let timer;
+    function finish(result){clearTimeout(timer);window.removeEventListener('message',receive);form.remove();frame.remove();resolve(result);}
+    function receive(event){
+      let host;try{host=new URL(event.origin).hostname;}catch{return;}
+      // HtmlService исполняется во вложенном Google iframe, не в самом frame.
+      if(!(host==='script.google.com'||host.endsWith('.googleusercontent.com')))return;
+      const data=event.data;
+      if(data && data.source==='zv-awards' && data.requestId===requestId)finish(data.result);
+    }
+    window.addEventListener('message',receive);
+    timer=setTimeout(()=>finish({ok:false,error:'Сервер не подтвердил ответ. Выбор мог сохраниться. Повторите вход или запрос. Проверьте новую версию Apps Script и доступ «Все».',uncertain:true}),30000);
+    document.body.append(frame,form);form.submit();
+  });
 }
 async function pingOnline(){ const r = await callAPI("ping", { sid: SESSION_ID }); if(r && r.ok && typeof r.online === "number") updateOnlineUI(r.online); }
 async function fetchOnline(){ const r = await callAPI("online", {}); if(r && r.ok && typeof r.online === "number") updateOnlineUI(r.online); }
@@ -2262,25 +2359,10 @@ function getNominationIndex(category){ return NOMINATION_ORDER.indexOf(category)
 
 const LS_VOTES = "zvawards_my_votes";
 const LS_USER = "zvawards_user";
-function loadMyVotes(){ try{ const r=localStorage.getItem(LS_VOTES); return r?JSON.parse(r):{}; }catch(e){ return {}; } }
-function saveMyVotes(v){ localStorage.setItem(LS_VOTES, JSON.stringify(v)); }
-userVotes = loadMyVotes();
-
-async function sendVoteToSheet(payload){
-  try{
-    const res = await fetch(SHEETS_API, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ ...payload, t: Date.now() }),
-      redirect: "follow"
-    });
-    const text = await res.text();
-    const data = JSON.parse(text);
-    return data && data.ok === true;
-  }catch(e){ console.error("sendVoteToSheet error:", e); return false; }
-}
-async function deleteVoteFromSheet(category,email){ const r=await callAPI("delete",{category,email}); return r&&r.ok===true; }
-async function deleteAllVotesByEmail(email){ const r=await callAPI("deleteAll",{email}); return r&&r.ok===true; }
+function voteStorageKey(){return LS_VOTES+':'+(currentUser?currentUser.email.toLowerCase():'guest');}
+function loadMyVotes(){try{return JSON.parse(localStorage.getItem(voteStorageKey())||'{}');}catch{return {};}}
+function saveMyVotes(v){try{localStorage.setItem(voteStorageKey(),JSON.stringify(v));}catch{}}
+userVotes={};
 
 let toastTimer = null;
 function showToast(msg, type){
@@ -2312,11 +2394,10 @@ function onAuthClick(){
 }
 function renderFallbackGoogleButton(){
   let holder = document.getElementById("g-fallback");
-  if(!holder){ holder = document.createElement("div"); holder.id = "g-fallback"; holder.style.position = "fixed"; holder.style.top = "-9999px"; document.body.appendChild(holder); }
+  if(!holder){ holder = document.createElement("div"); holder.id = "g-fallback"; holder.style.position = "fixed"; holder.style.top = "140px"; holder.style.right = "16px"; holder.style.zIndex = "1000"; holder.style.padding = "16px"; holder.style.background = "#eee4d0"; document.body.appendChild(holder); }
   holder.innerHTML = "";
   google.accounts.id.renderButton(holder, { type:"standard", theme:"outline", size:"large", width:300 });
-  const btn = holder.querySelector('div[role="button"]') || holder.querySelector("button");
-  if(btn) btn.click();
+  const close=document.createElement('button');close.textContent='Закрыть';close.onclick=()=>holder.remove();holder.appendChild(close);
 }
 function parseJwt(token){
   const base64Url = token.split(".")[1];
@@ -2326,41 +2407,32 @@ function parseJwt(token){
 }
 async function handleGoogleCredential(response){
   try{
-    const payload = parseJwt(response.credential);
-    currentUser = { name: payload.name || payload.email, email: payload.email, picture: payload.picture || "" };
-    localStorage.setItem(LS_USER, JSON.stringify(currentUser));
-    updateAuthUI();
-    // Подтягиваем голоса с сервера при входе
+    const payload=parseJwt(response.credential);
+    googleCredential=response.credential;
+    currentUser={name:payload.name||payload.email,email:payload.email,picture:payload.picture||''};
+    votesRevision++;
+    localStorage.setItem(LS_USER,JSON.stringify(currentUser));
+    userVotes=loadMyVotes();updateAuthUI();renderAllNominationCards();
     await syncVotesFromServer();
-    showToast("Вы вошли как " + currentUser.name, "success");
-  }catch(e){ showToast("Ошибка входа через Google", "error"); console.error(e); }
+  }catch(e){showToast('Ошибка входа через Google. Повторите вход.');}
 }
-
-// Синхронизация голосов с сервером (чтобы голоса не откатывались)
 async function syncVotesFromServer(){
-  if(!currentUser) return;
-  try{
-    const r = await callAPI("getVotes", { email: currentUser.email });
-    if(r && r.ok && r.votes && typeof r.votes === "object"){
-      userVotes = r.votes;
-      saveMyVotes(userVotes);
-      renderAllNominationCards();
-      if(currentNomination) renderNominees(currentNomination);
-    }
-  }catch(e){ console.error("syncVotesFromServer error:", e); }
+  if(!currentUser || !googleCredential)return;
+  const account=currentUser,revision=votesRevision;
+  const r=await callAPI('getVotes',{});
+  if(currentUser!==account || revision!==votesRevision)return;
+  if(r.ok && r.votes){userVotes=r.votes;saveMyVotes(userVotes);renderAllNominationCards();if(currentNomination)renderNominees(currentNomination);showToast('Вход подтверждён, голоса восстановлены.','success');}
+  else showToast('Не удалось прочитать голоса: '+(r.error||'Нет ответа сервера')+' Сохранённый выбор не удалён.');
 }
-
-function askLogout(){ closeProfileMenu(); SoundFX.click(); openModal("logout-modal"); }
-function confirmLogout(){ SoundFX.cancel(); closeModal("logout-modal"); doLogout(); }
+function askLogout(){closeProfileMenu();openModal('logout-modal');}
+function confirmLogout(){closeModal('logout-modal');doLogout();}
 function doLogout(){
-  currentUser = null;
-  localStorage.removeItem(LS_USER);
-  userVotes = {};
-  saveMyVotes(userVotes);
-  updateAuthUI();
-  renderAllNominationCards();
-  if(window.google && google.accounts) google.accounts.id.disableAutoSelect();
-  showToast("Вы вышли из аккаунта", "info");
+  googleCredential='';votesRevision++;currentUser=null;
+  localStorage.removeItem(LS_USER);userVotes={};
+  updateAuthUI();renderAllNominationCards();
+  if(currentNomination)renderNominees(currentNomination);
+  if(window.google && google.accounts)google.accounts.id.disableAutoSelect();
+  showToast('Вы вышли. Голоса сохранены на сервере.','info');
 }
 function updateAuthUI(){
   const txt = document.getElementById("auth-btn-text");
@@ -2377,7 +2449,9 @@ function updateAuthUI(){
     img.src = currentUser.picture || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23444'/></svg>";
     if(icon) icon.style.display = "none";
     if(chevron) chevron.style.display = "";
-    document.getElementById("profile-avatar").src = img.src;
+    const profileAvatar=document.getElementById("profile-avatar");
+    profileAvatar.src=img.src;profileAvatar.hidden=false;
+    profileAvatar.onerror=()=>{profileAvatar.hidden=true;};
     document.getElementById("profile-name").textContent = currentUser.name;
     document.getElementById("profile-email").textContent = currentUser.email;
   } else {
@@ -2434,7 +2508,7 @@ function renderAllNominationCards(){
       if(nominee){
         const img = mini.querySelector(".selected-nominee-avatar");
         const nm = mini.querySelector(".selected-nominee-name");
-        if(img){ img.src = nominee.avatar; img.alt = nominee.name; }
+        if(img){ img.src = nominee.avatar; img.alt = nominee.name; img.hidden = false; img.onerror = ()=>{ img.hidden = true; }; }
         if(nm) nm.textContent = nominee.name;
         card.classList.add("has-selection");
         return;
@@ -2446,7 +2520,7 @@ function renderAllNominationCards(){
 
 /* ===== Открытие номинации ===== */
 function openNomination(category){
-  if(!currentUser){ showToast("Сначала войдите через Google", "error"); return; }
+  // Каталог доступен без входа; отправка голоса требует Google.
   SoundFX.open();
   currentNomination = category;
   const modal = document.getElementById("nomination-modal");
@@ -2486,9 +2560,9 @@ function renderNominees(category){
 
     let avatarHTML;
     if(nominee.isGame){
-      avatarHTML = `<div class="nominee-avatar game-banner"><img src="${nominee.avatar}" alt="${nominee.name}" loading="lazy" referrerpolicy="no-referrer"></div>`;
+      avatarHTML = `<div class="nominee-avatar game-banner"><img src="${nominee.avatar}" alt="" aria-label="${escapeAttr(nominee.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('image-unavailable')"></div>`;
     } else {
-      avatarHTML = `<div class="nominee-avatar"><img src="${nominee.avatar}" alt="${nominee.name}" loading="lazy" referrerpolicy="no-referrer"></div>`;
+      avatarHTML = `<div class="nominee-avatar"><img src="${nominee.avatar}" alt="" aria-label="${escapeAttr(nominee.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('image-unavailable')"></div>`;
     }
 
     let actionsHTML;
@@ -2508,58 +2582,24 @@ function renderNominees(category){
 function escapeAttr(s){ return String(s).replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
 
 /* ===== Голосование ===== */
-async function castVote(category, nomineeName){
-  if(!currentUser){ showToast("Сначала войдите через Google", "error"); return; }
-  if(userVotes[category]){ showToast("Вы уже голосовали в этой номинации", "error"); return; }
-  SoundFX.confirm();
-
-  // Оптимистично сохраняем локально
-  userVotes[category] = nomineeName;
-  saveMyVotes(userVotes);
-  renderNominees(category);
-  renderAllNominationCards();
-
-  const ok = await sendVoteToSheet({
-    action: "vote",
-    category,
-    nominee: nomineeName,
-    email: currentUser.email,
-    name: currentUser.name,
-    avatar: currentUser.picture || ""
-  });
-
-  if(!ok){
-    // Откат
-    delete userVotes[category];
-    saveMyVotes(userVotes);
-    renderNominees(category);
-    renderAllNominationCards();
-    showToast("Не удалось сохранить голос. Попробуйте ещё раз.", "error");
-  } else {
-    showToast("Голос за «" + nomineeName + "» учтён!", "success");
-  }
+let voteBusy = false;
+let votesRevision = 0;
+async function mutateVote(action,category,nominee){
+  if(!currentUser || !googleCredential){showToast('Войдите через Google для подтверждения голоса.');return;}
+  if(voteBusy)return;
+  const account=currentUser,revision=++votesRevision;
+  voteBusy=true;
+  document.querySelectorAll('.vote-actions button').forEach(b=>b.disabled=true);
+  showToast(action==='vote'?'Отправляем голос…':'Отменяем голос…','info');
+  try{
+    const r=await callAPI(action,{category,nominee});
+    if(currentUser!==account || revision!==votesRevision)return;
+    if(r.ok && r.votes){userVotes=r.votes;saveMyVotes(userVotes);renderAllNominationCards();showToast(action==='vote'?'Голос учтён!':'Голос отменён', 'success');}
+    else showToast(r.error || 'Не удалось получить подтверждение. Повторите запрос.');
+  }finally{voteBusy=false;if(currentNomination)renderNominees(currentNomination);}
 }
-
-async function cancelVote(category, nomineeName){
-  if(!currentUser) return;
-  SoundFX.cancel();
-  const prev = userVotes[category];
-  delete userVotes[category];
-  saveMyVotes(userVotes);
-  renderNominees(category);
-  renderAllNominationCards();
-
-  const ok = await deleteVoteFromSheet(category, currentUser.email);
-  if(!ok){
-    userVotes[category] = prev;
-    saveMyVotes(userVotes);
-    renderNominees(category);
-    renderAllNominationCards();
-    showToast("Не удалось отменить голос", "error");
-  } else {
-    showToast("Голос отменён", "info");
-  }
-}
+async function castVote(category,nomineeName){return mutateVote('vote',category,nomineeName);}
+async function cancelVote(category,nomineeName){return mutateVote('delete',category,nomineeName);}
 
 /* ===== Навигация по номинациям ===== */
 function updateModalNav(){
@@ -2613,9 +2653,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const stored = localStorage.getItem(LS_USER);
   if(stored){
     try{
-      currentUser = JSON.parse(stored);
-      updateAuthUI();
-      syncVotesFromServer();
+      const previousUser=JSON.parse(stored);
+      if(previousUser.email)document.getElementById('auth-btn-text').textContent='Войти снова через Google';
     }catch(e){}
   }
   renderAllNominationCards();
