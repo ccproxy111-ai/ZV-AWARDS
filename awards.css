@@ -1,0 +1,56 @@
+/* Дополнения к существующему золотому оформлению. */
+.extra-section{position:relative;padding-top:140px;padding-bottom:80px;isolation:isolate}
+.extra-section::before{content:"";position:absolute;inset:0 calc((min(1200px, 100vw) - 100vw)/2);z-index:-1;background:linear-gradient(180deg,transparent 0%,#2e1011 22%,#49191e 52%,#32160f 100%);pointer-events:none}
+.extra-section,.extra-theme{--gold:#d47a62;--gold-light:#ffe0d3;--gold-bright:#ffab8c;--gold-dark:#b76c59;--brown-dark:#200b0c;--crystal-1:#ffc9bc;--crystal-2:#ffe2d6}
+.extra-section .nomination-card{background:linear-gradient(150deg,#5a2026,#26110d);border-color:#b76c59;box-shadow:inset 0 0 30px #16070880}
+.extra-section .nom-icon{color:#ffab8c;font-size:54px;filter:none;line-height:64px}
+.extra-theme.modal-overlay{background:radial-gradient(ellipse,#381216ed,#110605fa)}
+.extra-theme .modal-content{background:linear-gradient(150deg,#542029,#29110e);border-color:#ce7968;box-shadow:0 0 70px #9b323740}
+.extra-theme .modal-content::before{background:linear-gradient(135deg,#bb5958,transparent 40%,#824b31)}
+.extra-theme .nominee-card{background:linear-gradient(160deg,#5b272880,#28110dd9);border-color:#a76154}
+.extra-theme .nominee-card.chosen{background:linear-gradient(160deg,#8f4247,#47241c);box-shadow:0 0 24px #d47a6238;animation:none}
+.extra-theme .nominee-avatar,.extra-theme .nominee-card:hover{animation:none;box-shadow:0 0 18px #d47a6240}
+.extra-theme .nominee-card:hover .nominee-avatar{box-shadow:0 0 20px #d47a6240;transform:scale(1.04)}
+.extra-theme .modal-nav-btn.next-btn,.extra-theme .vote-confirm-btn,.extra-theme .vote-action-btn.cancel-btn{animation:none;box-shadow:0 0 16px #d47a6240;background:linear-gradient(90deg,#c27662,#ffd2bd,#c27662)}
+.modal-overlay:not(.active){visibility:hidden}
+.profile-menu:not(.active){visibility:hidden}
+.nominee-avatar{width:84px;height:84px;border-radius:16px}
+.nominee-avatar img{border-radius:0}
+.card-choice-image{width:84px;height:84px;border-radius:16px;object-fit:cover;border:2px solid var(--gold);margin-bottom:8px;position:relative;z-index:2}
+.card-choice-image.banner{width:140px;height:79px}
+.nomination-card.has-choice>.nom-icon,.nomination-card.has-choice>i.fa-crown{display:none}
+.card-choice-name{font-size:15px;line-height:1.4;color:var(--gold-light);position:relative;z-index:2;margin-bottom:8px;overflow-wrap:anywhere}
+.nomination-card.has-choice h3{font-size:15px;margin-top:4px;letter-spacing:1px}
+.modal-content{overflow:hidden}
+.nominees-list{min-height:0;overflow-x:hidden;flex:1 1 auto}
+.modal-title{overflow-wrap:anywhere;flex-shrink:0}
+.nomination-description{font-size:18px;line-height:1.45;text-align:center;color:var(--gold-light);margin:-10px auto 24px;max-width:65ch;flex-shrink:0}
+.modal-subtitle,.modal-nav-info{color:#dfc48a}
+.extra-theme .modal-subtitle,.extra-theme .modal-nav-info{color:#f0bfb0}
+.vote-action-btn,.vote-confirm-btn,.vote-cancel-small,.modal-nav-btn,.auth-btn,.zv-club-btn{min-height:44px}
+.close-modal{display:flex;align-items:center;justify-content:center;width:44px;height:44px;top:4px;right:6px;border:0;background:transparent;color:var(--gold-light)}
+:focus-visible{outline:3px solid var(--gold-bright);outline-offset:4px}
+.nomination-card:focus-visible{outline-offset:6px}
+@media(max-width:700px){
+ .nominee-avatar{width:68px;height:68px;border-radius:14px}
+ .extra-section{padding-top:100px}
+ .card-choice-image{width:64px;height:64px;border-radius:12px}
+ .card-choice-image.banner{width:100%;height:auto;max-height:72px;aspect-ratio:16/9}
+ .card-choice-name{font-size:12px;margin-bottom:4px}
+ .nomination-card.has-choice h3{font-size:11px;letter-spacing:.5px}
+ .nomination-card.has-choice{aspect-ratio:auto;min-height:180px}
+ .nomination-description{font-size:15px;margin:0 auto 16px}
+ .modal-title{font-size:21px;letter-spacing:1px;padding:12px 14px 0;margin-bottom:22px}
+ header{flex-wrap:wrap;justify-content:center;padding:8px 12px}
+ .header-actions{width:100%;justify-content:center;gap:6px}
+ .auth-btn{max-width:180px;font-size:10px}
+ .online-counter{padding:6px}
+ .online-label{display:none}
+ .hero h1{font-size:clamp(32px,9vw,52px);letter-spacing:2px}
+ .hero-title-wrap{max-width:100%;gap:8px}
+ .hero-feather{font-size:20px}
+ .vote-main-btn{padding:18px 22px;font-size:13px;letter-spacing:1px;max-width:100%}
+ .modal-content{max-height:94dvh}
+ .section-title{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.feather,.sparkle,.crystal-particle{display:none}}
