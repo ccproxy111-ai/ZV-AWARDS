@@ -27,6 +27,9 @@
   --ink:#1a0e04;
   --red-wax:#8b0000;
   --green-online:#7cc47c;
+  --extra-red:#c0392b;
+  --extra-orange:#e67e22;
+  --extra-burgundy:#8b0000;
 }
 *{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
 html,body{height:100%}
@@ -856,6 +859,48 @@ header{
   text-shadow:0 0 15px rgba(255,215,0,.8), 0 2px 6px rgba(0,0,0,.95);
 }
 
+/* ===== Выбранный номинант на карточке номинации ===== */
+.nomination-card .selected-nominee-mini{
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  position:relative;
+  z-index:2;
+}
+.nomination-card.has-selection .nom-icon,
+.nomination-card.has-selection > i.fa-crown{display:none !important}
+.nomination-card.has-selection .selected-nominee-mini{display:flex}
+.nomination-card.has-selection h3{display:none}
+
+.selected-nominee-avatar{
+  width:84px;height:84px;
+  border-radius:18px;
+  object-fit:cover;
+  border:2px solid var(--gold-bright);
+  box-shadow:0 0 18px rgba(255,215,0,.75), 0 0 30px rgba(184,224,255,.3);
+  background:#0f0803;
+}
+.selected-nominee-name{
+  font-family:'Cinzel',serif;
+  font-size:13px;
+  font-weight:700;
+  color:var(--gold-bright);
+  text-shadow:0 0 10px rgba(255,215,0,.8), 0 2px 4px rgba(0,0,0,.95);
+  text-align:center;
+  line-height:1.3;
+  letter-spacing:.5px;
+  max-width:100%;
+  word-break:break-word;
+}
+.extra-section .selected-nominee-avatar{
+  border-color:#ffb86c;
+  box-shadow:0 0 18px rgba(230,126,34,.75), 0 0 30px rgba(192,57,43,.3);
+}
+.extra-section .selected-nominee-name{color:#ffb86c;text-shadow:0 0 10px rgba(230,126,34,.8), 0 2px 4px rgba(0,0,0,.95)}
+.king-card .selected-nominee-avatar{width:110px;height:110px;border-radius:22px}
+.king-card .selected-nominee-name{font-size:16px}
+
 /* ===== Модалка ===== */
 .modal-overlay{
   position:fixed;inset:0;width:100%;height:100%;
@@ -921,6 +966,18 @@ header{
 }
 .modal-subtitle b{color:var(--gold-light)}
 .modal-subtitle b.gold{color:var(--gold-bright)}
+.modal-description{
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;
+  font-style:italic;
+  line-height:1.5;
+  color:var(--gold-light);
+  opacity:.9;
+  margin:-14px auto 22px;
+  max-width:640px;
+  padding:0 10px;
+}
 
 /* ===== КАСТОМНЫЙ СКРОЛЛБАР ДЛЯ СПИСКА НОМИНАНТОВ ===== */
 .nominees-list{
@@ -932,10 +989,7 @@ header{
   scrollbar-width:thin;
   scrollbar-color: var(--gold) rgba(212,175,55,.08);
 }
-/* Webkit (Chrome, Edge, Safari) */
-.nominees-list::-webkit-scrollbar{
-  width:10px;
-}
+.nominees-list::-webkit-scrollbar{width:10px;}
 .nominees-list::-webkit-scrollbar-track{
   background:linear-gradient(180deg, rgba(42,22,8,.6), rgba(15,8,3,.8));
   border-radius:10px;
@@ -953,9 +1007,7 @@ header{
   background:linear-gradient(180deg, #fff8dc, var(--gold-bright), var(--gold));
   box-shadow:0 0 14px rgba(255,215,0,1), inset 0 0 6px rgba(0,0,0,.4);
 }
-.nominees-list::-webkit-scrollbar-corner{
-  background:transparent;
-}
+.nominees-list::-webkit-scrollbar-corner{background:transparent;}
 
 .nominee-card{
   background:linear-gradient(160deg, rgba(42,22,8,.55), rgba(15,8,3,.75));
@@ -986,11 +1038,12 @@ header{
 }
 
 .nominee-avatar{
-  width:60px;height:60px;border-radius:50%;
+  width:76px;height:76px;
+  border-radius:16px;
   background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-dark));
   display:flex;justify-content:center;align-items:center;
   color:var(--brown-dark);
-  font-size:24px;
+  font-size:26px;
   margin-bottom:12px;
   border:2px solid var(--gold-light);
   box-shadow:0 0 18px rgba(212,175,55,.6), 0 0 30px rgba(184,224,255,.2), inset 0 0 12px rgba(0,0,0,.3);
@@ -1000,7 +1053,7 @@ header{
   overflow:hidden;
   flex-shrink:0;
 }
-.nominee-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nominee-avatar img{width:100%;height:100%;object-fit:cover;border-radius:14px}
 @keyframes avatarPulse{
   0%,100%{box-shadow:0 0 12px rgba(212,175,55,.4), 0 0 20px rgba(184,224,255,.15), inset 0 0 10px rgba(0,0,0,.3)}
   50%{box-shadow:0 0 25px rgba(255,215,0,.85), 0 0 50px rgba(184,224,255,.4), inset 0 0 15px rgba(0,0,0,.35)}
@@ -1149,7 +1202,7 @@ header{
 .game-card .nominee-avatar.game-banner{
   width:100%;height:auto;
   aspect-ratio:16/9;
-  border-radius:10px;
+  border-radius:12px;
   margin-bottom:12px;
   background:#000;
   overflow:hidden;
@@ -1225,11 +1278,7 @@ header{
   0%,100%{box-shadow:0 0 16px rgba(255,215,0,.6), inset 0 0 10px rgba(255,255,255,.2)}
   50%{box-shadow:0 0 28px rgba(255,215,0,1), 0 0 50px rgba(184,224,255,.4), inset 0 0 14px rgba(255,255,255,.3)}
 }
-.modal-nav-btn:disabled{
-  cursor:not-allowed;
-  opacity:.35;
-  pointer-events:none;
-}
+.modal-nav-btn:disabled{cursor:not-allowed;opacity:.35;pointer-events:none;}
 .modal-nav-btn.finish-btn{
   background:linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
   background-size:200% 100%;
@@ -1337,11 +1386,7 @@ header{
   box-shadow:0 0 40px rgba(0,0,0,.6);
   border:2px solid var(--gold-bright);
 }
-.toast.active{
-  transform:translateY(0) scale(1);
-  opacity:1;
-  pointer-events:auto;
-}
+.toast.active{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
 .toast.error{
   background:linear-gradient(135deg, #8b0000, #5a0000);
   color:#f4e4a6;
@@ -1410,6 +1455,176 @@ header{
   transform:translateY(-1px);
 }
 
+/* ===== EXTRA-НОМИНАЦИИ ===== */
+.extra-section{
+  margin-top:20px;
+  padding:50px 30px 30px;
+  border-radius:28px;
+  position:relative;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(139,0,0,.35), transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(90,20,10,.45), transparent 65%),
+    linear-gradient(160deg, rgba(42,10,8,.9) 0%, rgba(25,6,4,.95) 50%, rgba(60,20,12,.85) 100%);
+  border:2px solid rgba(180,60,40,.5);
+  box-shadow:
+    0 0 50px rgba(139,0,0,.35),
+    0 0 100px rgba(90,20,10,.25),
+    inset 0 0 60px rgba(120,30,20,.15);
+  transition:all .5s ease;
+}
+.extra-section:hover{
+  border-color:#c0392b;
+  box-shadow:
+    0 0 70px rgba(192,57,43,.6),
+    0 0 140px rgba(139,0,0,.4),
+    inset 0 0 80px rgba(139,0,0,.2);
+}
+.extra-section .section-title{
+  color:#f4c9a0;
+  text-shadow:0 2px 6px rgba(0,0,0,.95), 0 0 20px rgba(192,57,43,.7), 0 0 40px rgba(139,0,0,.4);
+}
+.extra-section .section-title::before{
+  content:"⚔ ✦ ⚔";
+  color:#e67e22;
+  text-shadow:0 0 14px rgba(230,126,34,1), 0 0 28px rgba(192,57,43,.7);
+}
+.extra-section .section-title::after{
+  background:linear-gradient(90deg, transparent, #c0392b, #e67e22, #8b0000, transparent);
+  box-shadow:0 0 15px #c0392b, 0 0 30px #e67e22;
+}
+.extra-section .nominations-grid{margin-bottom:20px}
+.extra-section .nomination-card{
+  background:linear-gradient(160deg, rgba(60,15,10,.85) 0%, rgba(25,6,4,.95) 100%);
+  border:2px solid rgba(139,0,0,.6);
+  box-shadow:inset 0 0 30px rgba(0,0,0,.6);
+}
+.extra-section .nomination-card::before{
+  background:radial-gradient(circle at 50% 30%, rgba(230,126,34,.3), transparent 65%);
+}
+.extra-section .nomination-card::after{color:#e67e22;text-shadow:0 0 8px #e67e22;}
+.extra-section .nomination-card:hover{
+  border-color:#e67e22;
+  box-shadow:
+    0 25px 70px rgba(139,0,0,.6),
+    0 0 50px rgba(230,126,34,.5),
+    0 0 90px rgba(192,57,43,.3),
+    inset 0 0 40px rgba(139,0,0,.25);
+}
+.extra-section .nomination-card h3{color:#f4c9a0;}
+.extra-section .nomination-card:hover h3{
+  color:#ffb86c;
+  text-shadow:0 0 15px rgba(230,126,34,.8), 0 2px 6px rgba(0,0,0,.95);
+}
+.extra-section .nom-icon{
+  filter:drop-shadow(0 0 10px rgba(230,126,34,.7)) drop-shadow(0 0 20px rgba(192,57,43,.4)) drop-shadow(0 2px 4px rgba(0,0,0,.8));
+}
+.extra-section .nomination-card:hover .nom-icon{
+  filter:drop-shadow(0 0 20px rgba(230,126,34,1)) drop-shadow(0 0 40px rgba(192,57,43,.6)) drop-shadow(0 2px 4px rgba(0,0,0,.8));
+}
+.extra-section .nom-icon path,
+.extra-section .nom-icon rect,
+.extra-section .nom-icon circle,
+.extra-section .nom-icon line,
+.extra-section .nom-icon polygon{stroke:#e67e22;}
+.extra-section .nom-icon [fill="#d4af37"]{fill:#e67e22}
+.extra-section .nom-icon [fill="#ffd700"]{fill:#ffb86c}
+
+.modal-overlay.extra-theme .modal-content{
+  background:linear-gradient(160deg, rgba(60,15,10,.98), rgba(15,3,2,.98));
+  border-color:#c0392b;
+  box-shadow:
+    0 0 70px rgba(192,57,43,.5),
+    0 0 120px rgba(139,0,0,.4),
+    0 0 160px rgba(230,126,34,.2);
+}
+.modal-overlay.extra-theme .modal-content::before{
+  background:linear-gradient(135deg, rgba(230,126,34,.5), transparent 35%, transparent 65%, rgba(192,57,43,.5));
+}
+.modal-overlay.extra-theme .modal-title{
+  color:#ffb86c;
+  text-shadow:0 0 15px rgba(230,126,34,.8), 0 0 30px rgba(192,57,43,.5), 0 2px 4px rgba(0,0,0,.9);
+}
+.modal-overlay.extra-theme .modal-subtitle{color:#b06a4a}
+.modal-overlay.extra-theme .modal-subtitle b{color:#ffb86c}
+.modal-overlay.extra-theme .modal-description{color:#f4c9a0}
+.modal-overlay.extra-theme .close-modal{color:#c0392b}
+.modal-overlay.extra-theme .close-modal:hover{
+  color:#ffb86c;
+  text-shadow:0 0 15px rgba(230,126,34,.9), 0 0 30px rgba(192,57,43,.6);
+}
+.modal-overlay.extra-theme .nominee-card{
+  background:linear-gradient(160deg, rgba(60,15,10,.6), rgba(15,3,2,.8));
+  border-color:rgba(192,57,43,.4);
+}
+.modal-overlay.extra-theme .nominee-card:hover{
+  border-color:#e67e22;
+  box-shadow:
+    0 10px 30px rgba(192,57,43,.5),
+    0 0 40px rgba(230,126,34,.3),
+    inset 0 0 20px rgba(139,0,0,.2);
+}
+.modal-overlay.extra-theme .nominee-card.chosen{
+  border-color:#e67e22;
+  background:linear-gradient(160deg, rgba(230,126,34,.2), rgba(139,0,0,.2));
+  box-shadow:
+    0 0 40px rgba(230,126,34,.6),
+    0 0 80px rgba(192,57,43,.4),
+    inset 0 0 25px rgba(230,126,34,.2);
+}
+.modal-overlay.extra-theme .nominee-avatar{
+  background:radial-gradient(circle at 30% 30%, #e67e22, #8b0000);
+  border-color:#ffb86c;
+  box-shadow:0 0 18px rgba(230,126,34,.7), 0 0 30px rgba(192,57,43,.3);
+}
+.modal-overlay.extra-theme .nominee-name{color:#f4c9a0}
+.modal-overlay.extra-theme .vote-action-btn{border-color:#c0392b;color:#f4c9a0;}
+.modal-overlay.extra-theme .vote-action-btn:hover{
+  background:linear-gradient(90deg, #8b0000, #e67e22, #8b0000);
+  color:#1a0e04;
+  box-shadow:0 0 25px rgba(230,126,34,.9), 0 0 50px rgba(192,57,43,.4);
+}
+.modal-overlay.extra-theme .vote-action-btn.cancel-btn{
+  background:linear-gradient(90deg, #c0392b, #e67e22, #c0392b);
+  border-color:#ffb86c;
+  color:#1a0e04;
+}
+.modal-overlay.extra-theme .vote-confirm-btn{
+  background:linear-gradient(90deg, #8b0000, #e67e22, #8b0000);
+  background-size:200% 100%;
+  border-color:#ffb86c;
+  color:#1a0e04;
+  box-shadow:0 0 25px rgba(230,126,34,.85), inset 0 0 12px rgba(255,255,255,.2);
+}
+.modal-overlay.extra-theme .vote-cancel-small{
+  border-color:rgba(192,57,43,.5);color:#f4c9a0;
+}
+.modal-overlay.extra-theme .vote-cancel-small:hover{
+  background:rgba(192,57,43,.15);border-color:#e67e22;
+}
+.modal-overlay.extra-theme .modal-nav{border-top-color:rgba(192,57,43,.35)}
+.modal-overlay.extra-theme .modal-nav-info{color:#b06a4a}
+.modal-overlay.extra-theme .modal-nav-info b{color:#ffb86c}
+.modal-overlay.extra-theme .modal-nav-btn.prev-btn{
+  border-color:rgba(192,57,43,.5);color:#f4c9a0;
+}
+.modal-overlay.extra-theme .modal-nav-btn.prev-btn:hover{
+  background:rgba(192,57,43,.2);border-color:#e67e22;color:#ffb86c;
+  box-shadow:0 0 15px rgba(230,126,34,.4);
+}
+.modal-overlay.extra-theme .modal-nav-btn.next-btn,
+.modal-overlay.extra-theme .modal-nav-btn.finish-btn{
+  background:linear-gradient(90deg, #c0392b, #e67e22, #c0392b);
+  background-size:200% 100%;
+  border-color:#ffb86c;
+  color:#1a0e04;
+  box-shadow:0 0 20px rgba(230,126,34,.7), inset 0 0 10px rgba(255,255,255,.2);
+}
+.modal-overlay.extra-theme .nominees-list::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg, #e67e22, #c0392b, #8b0000);
+  border-color:#ffb86c;
+  box-shadow:0 0 8px rgba(230,126,34,.6);
+}
+
 @media (max-width:900px){
   body::after{font-size:50px;letter-spacing:30px;word-spacing:40px}
   header{padding:14px 16px;gap:8px}
@@ -1428,6 +1643,7 @@ header{
   .mascot-btn{left:12px;bottom:12px;width:38px;height:38px;font-size:11px}
   .hero-title-wrap{gap:10px}
   .hero-feather{font-size:26px}
+  .extra-section{padding:35px 15px 20px}
 }
 @media (max-width:700px){
   .vote-dates{font-size:12px;letter-spacing:2px;padding:10px 18px;margin-bottom:22px}
@@ -1448,7 +1664,8 @@ header{
   .modal-content{padding:24px 16px;border-radius:16px}
   .nominees-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .nominee-card{min-height:180px;padding:14px 8px}
-  .nominee-avatar{width:46px;height:46px;font-size:18px}
+  .nominee-avatar{width:60px;height:60px;font-size:20px;border-radius:14px}
+  .nominee-avatar img{border-radius:12px}
   .nominee-name{font-size:11px}
   .vote-action-btn{font-size:9.5px;padding:7px 8px;letter-spacing:.5px}
   .vote-action-btn.cancel-btn{font-size:9px}
@@ -1465,38 +1682,20 @@ header{
   .cd-cap{letter-spacing:1.2px;font-size:8px}
   .cd-sep{font-size:20px;margin-bottom:16px}
   .hero-decoration{font-size:20px;letter-spacing:12px}
-  .modal-nav{
-    gap:8px;
-    padding-top:12px;
-    margin-top:14px;
-  }
-  .modal-nav-info{
-    width:100%;
-    text-align:center;
-    margin:0 0 4px 0;
-    font-size:9px;
-    letter-spacing:1px;
-  }
-  .modal-nav-btn{
-    padding:8px 13px;
-    font-size:10px;
-    letter-spacing:1px;
-    flex:1;
-    justify-content:center;
-    min-width:0;
-  }
-  .modal-nav-btn:disabled{
-    flex:0 0 auto;
-    padding:8px 10px;
-  }
+  .modal-nav{gap:8px;padding-top:12px;margin-top:14px;}
+  .modal-nav-info{width:100%;text-align:center;margin:0 0 4px 0;font-size:9px;letter-spacing:1px;}
+  .modal-nav-btn{padding:8px 13px;font-size:10px;letter-spacing:1px;flex:1;justify-content:center;min-width:0;}
+  .modal-nav-btn:disabled{flex:0 0 auto;padding:8px 10px;}
+  .extra-section{padding:30px 12px 15px;border-radius:20px}
+  .selected-nominee-avatar{width:64px;height:64px;border-radius:14px}
+  .selected-nominee-name{font-size:11px}
+  .king-card .selected-nominee-avatar{width:84px;height:84px}
+  .king-card .selected-nominee-name{font-size:13px}
 }
 @media (max-width:400px){
-  .modal-nav-btn{
-    font-size:9px;
-    padding:7px 10px;
-    letter-spacing:.5px;
-  }
+  .modal-nav-btn{font-size:9px;padding:7px 10px;letter-spacing:.5px;}
   .modal-nav-btn i{font-size:9px}
+  .selected-nominee-avatar{width:56px;height:56px}
 }
 </style>
 </head>
@@ -1544,42 +1743,25 @@ header{
 
 <section class="hero">
   <div class="hero-decoration">❈ ✦ ❈</div>
-
   <div class="hero-title-wrap">
     <i class="fa-solid fa-feather hero-feather left"></i>
     <h1>ZV-AWARDS</h1>
     <i class="fa-solid fa-feather hero-feather right"></i>
   </div>
-
   <div class="hero-subtitle"></div>
-
   <div class="countdown-wrap" id="countdown-wrap">
     <div class="countdown-label">ДО КОНЦА ГОЛОСОВАНИЯ ОСТАЛОСЬ</div>
     <div class="countdown" id="countdown">
-      <div class="cd-block">
-        <div class="cd-num" id="cd-days">00</div>
-        <div class="cd-cap">ДНЕЙ</div>
-      </div>
+      <div class="cd-block"><div class="cd-num" id="cd-days">00</div><div class="cd-cap">ДНЕЙ</div></div>
       <div class="cd-sep">:</div>
-      <div class="cd-block">
-        <div class="cd-num" id="cd-hours">00</div>
-        <div class="cd-cap">ЧАСОВ</div>
-      </div>
+      <div class="cd-block"><div class="cd-num" id="cd-hours">00</div><div class="cd-cap">ЧАСОВ</div></div>
       <div class="cd-sep">:</div>
-      <div class="cd-block">
-        <div class="cd-num" id="cd-minutes">00</div>
-        <div class="cd-cap">МИНУТ</div>
-      </div>
+      <div class="cd-block"><div class="cd-num" id="cd-minutes">00</div><div class="cd-cap">МИНУТ</div></div>
       <div class="cd-sep">:</div>
-      <div class="cd-block">
-        <div class="cd-num" id="cd-seconds">00</div>
-        <div class="cd-cap">СЕКУНД</div>
-      </div>
+      <div class="cd-block"><div class="cd-num" id="cd-seconds">00</div><div class="cd-cap">СЕКУНД</div></div>
     </div>
   </div>
-
   <div class="vote-dates">⚔ ОТ 24.09.26 ДО 31.12.26 ⚔</div>
-
   <p>Голосование за лучших участников сообщества. Выбери своих фаворитов в каждой номинации, достойных золотого пера.</p>
   <button class="vote-main-btn" type="button" onclick="scrollToNominations()">
     <i class="fa-solid fa-feather"></i> НАЧАТЬ ГОЛОСОВАНИЕ
@@ -1588,9 +1770,8 @@ header{
 
 <main class="container" id="voting-section">
   <h2 class="section-title">Главная номинация</h2>
-
   <div class="king-section">
-    <div class="nomination-card king-card" onclick="openNomination('ZV KING')">
+    <div class="nomination-card king-card" id="card-ZVKING" onclick="openNomination('ZV KING')">
       <div class="king-crystals">
         <i class="fa-solid fa-gem king-crystal"></i>
         <i class="fa-solid fa-star king-crystal"></i>
@@ -1603,26 +1784,26 @@ header{
       <span class="king-label">❈ ГЛАВНАЯ НОМИНАЦИЯ ❈</span>
       <i class="fa-solid fa-crown"></i>
       <h3>ZV KING</h3>
+      <div class="selected-nominee-mini">
+        <img class="selected-nominee-avatar" src="" alt="">
+        <div class="selected-nominee-name"></div>
+      </div>
     </div>
   </div>
 
   <h2 class="section-title">Дополнительные номинации</h2>
   <div class="nominations-grid">
-
-    <!-- Фейл года — череп -->
-    <div class="nomination-card" onclick="openNomination('Фейл года')">
+    <div class="nomination-card" id="card-Фейлгода" onclick="openNomination('Фейл года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <path d="M32 6C20 6 12 14 12 26c0 10 6 16 10 20l2 10c0 2 2 4 4 4h8c2 0 4-2 4-4l2-10c4-4 10-10 10-20C52 14 44 6 32 6z" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/>
-        <circle cx="24" cy="26" r="3" fill="#d4af37"/>
-        <circle cx="40" cy="26" r="3" fill="#d4af37"/>
+        <circle cx="24" cy="26" r="3" fill="#d4af37"/><circle cx="40" cy="26" r="3" fill="#d4af37"/>
         <path d="M24 40c2-3 6-3 8 0M32 40c2-3 6-3 8 0" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
         <path d="M20 8l-6-4M44 8l6-4" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <h3>Фейл года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- Роблоксер года — куб с человечком -->
-    <div class="nomination-card" onclick="openNomination('Роблоксер года')">
+    <div class="nomination-card" id="card-Роблоксергода" onclick="openNomination('Роблоксер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <rect x="8" y="8" width="48" height="48" rx="6" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <rect x="14" y="14" width="36" height="36" rx="3" fill="none" stroke="#d4af37" stroke-width="1.5" opacity=".5"/>
@@ -1630,26 +1811,21 @@ header{
         <path d="M22 44c0-6 4-10 10-10s10 4 10 10" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
       <h3>Роблоксер года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- Харизма года — звезда -->
-    <div class="nomination-card" onclick="openNomination('Харизма года')">
+    <div class="nomination-card" id="card-Харизмагода" onclick="openNomination('Харизма года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <path d="M32 4l6 18 18 2-14 12 4 20-14-10-14 10 4-20L8 24l18-2z" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M32 14l3 9 9 1-7 6 2 10-7-5-7 5 2-10-7-6 9-1z" fill="#d4af37" opacity=".3"/>
       </svg>
       <h3>Харизма года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- Майнкрафтер года — НАСТОЯЩАЯ КИРКА -->
-    <div class="nomination-card" onclick="openNomination('Майнкрафтер года')">
+    <div class="nomination-card" id="card-Майнкрафтергода" onclick="openNomination('Майнкрафтер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="52" width="5" height="5" fill="#8b6914"/>
-        <rect x="15" y="47" width="5" height="5" fill="#d4af37"/>
-        <rect x="20" y="42" width="5" height="5" fill="#8b6914"/>
-        <rect x="25" y="37" width="5" height="5" fill="#d4af37"/>
-        <rect x="30" y="32" width="5" height="5" fill="#8b6914"/>
-        <rect x="35" y="27" width="5" height="5" fill="#d4af37"/>
+        <rect x="10" y="52" width="5" height="5" fill="#8b6914"/><rect x="15" y="47" width="5" height="5" fill="#d4af37"/>
+        <rect x="20" y="42" width="5" height="5" fill="#8b6914"/><rect x="25" y="37" width="5" height="5" fill="#d4af37"/>
+        <rect x="30" y="32" width="5" height="5" fill="#8b6914"/><rect x="35" y="27" width="5" height="5" fill="#d4af37"/>
         <rect x="30" y="10" width="24" height="6" fill="#d4af37" stroke="#8b6914" stroke-width="1"/>
         <rect x="30" y="10" width="24" height="2" fill="#ffd700"/>
         <rect x="26" y="16" width="6" height="6" fill="#d4af37" stroke="#8b6914" stroke-width="1"/>
@@ -1661,10 +1837,9 @@ header{
         <rect x="32" y="11" width="8" height="2" fill="#ffd700" opacity=".8"/>
       </svg>
       <h3>Майнкрафтер года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- КСер года — прицел -->
-    <div class="nomination-card" onclick="openNomination('КСер года')">
+    <div class="nomination-card" id="card-КСергода" onclick="openNomination('КСер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <circle cx="32" cy="32" r="20" fill="none" stroke="#d4af37" stroke-width="2.5"/>
         <circle cx="32" cy="32" r="4" fill="#d4af37"/>
@@ -1672,21 +1847,18 @@ header{
         <path d="M14 14l6 6M50 14l-6 6M14 50l6-6M50 50l-6-6" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
       </svg>
       <h3>КСер года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- Мультигеймер года — геймпад -->
-    <div class="nomination-card" onclick="openNomination('Мультигеймер года')">
+    <div class="nomination-card" id="card-Мультигеймергода" onclick="openNomination('Мультигеймер года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <path d="M20 20h24c6 0 10 4 12 10l4 16c1 4-2 8-6 8-3 0-5-2-7-5l-2-4H19l-2 4c-2 3-4 5-7 5-4 0-7-4-6-8l4-16c2-6 6-10 12-10z" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M22 30v8M18 34h8" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="44" cy="32" r="2.5" fill="#d4af37"/>
-        <circle cx="50" cy="37" r="2.5" fill="#d4af37"/>
+        <circle cx="44" cy="32" r="2.5" fill="#d4af37"/><circle cx="50" cy="37" r="2.5" fill="#d4af37"/>
       </svg>
       <h3>Мультигеймер года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- Игра года — кубок -->
-    <div class="nomination-card" onclick="openNomination('Игра года')">
+    <div class="nomination-card" id="card-Играгода" onclick="openNomination('Игра года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <path d="M20 8h24v12c0 8-5 13-12 15-7-2-12-7-12-15V8z" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M20 12H14c-2 0-4 2-4 4v2c0 4 3 7 7 7h3M44 12h6c2 0 4 2 4 4v2c0 4-3 7-7 7h-3" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
@@ -1696,17 +1868,62 @@ header{
         <path d="M32 15l1.5 4 4 .5-3 2.5.8 4-3.3-2-3.3 2 .8-4-3-2.5 4-.5z" fill="#ffd700"/>
       </svg>
       <h3>Игра года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
-
-    <!-- Актив года — молния -->
-    <div class="nomination-card" onclick="openNomination('Актив года')">
+    <div class="nomination-card" id="card-Активгода" onclick="openNomination('Актив года')">
       <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <path d="M36 4L14 36h14l-4 24 26-34H36l4-22z" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linejoin="round"/>
         <path d="M36 4L14 36h14l-4 24 26-34H36l4-22z" fill="#d4af37" opacity=".3"/>
       </svg>
       <h3>Актив года</h3>
+      <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
     </div>
+  </div>
 
+  <!-- ===== EXTRA-НОМИНАЦИИ ===== -->
+  <div class="extra-section">
+    <h2 class="section-title">EXTRA-НОМИНАЦИИ</h2>
+    <div class="nominations-grid">
+      <div class="nomination-card" id="card-AFKгода" onclick="openNomination('AFK года')">
+        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+          <path d="M32 18v14l9 9" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M10 10l6 6M54 10l-6 6" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h3>AFK года</h3>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      </div>
+      <div class="nomination-card" id="card-Ботгода" onclick="openNomination('Бот года')">
+        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="20" width="36" height="30" rx="6" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+          <circle cx="24" cy="33" r="3" fill="#e67e22"/><circle cx="40" cy="33" r="3" fill="#e67e22"/>
+          <path d="M24 42h16" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
+          <path d="M32 20v-8M32 12h-4M32 12h4" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="10" r="2" fill="#e67e22"/>
+        </svg>
+        <h3>Бот года</h3>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      </div>
+      <div class="nomination-card" id="card-Роблоксрежимгода" onclick="openNomination('Роблокс-режим года')">
+        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="14" width="48" height="34" rx="4" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+          <rect x="18" y="24" width="10" height="10" rx="1" fill="#e67e22" opacity=".7"/>
+          <rect x="36" y="24" width="10" height="10" rx="1" fill="#e67e22" opacity=".4"/>
+          <path d="M28 54h8M32 48v6" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Роблокс-режим года</h3>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      </div>
+      <div class="nomination-card" id="card-Тиктокергода" onclick="openNomination('Тик токер года')">
+        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="22" fill="none" stroke="#e67e22" stroke-width="2.5"/>
+          <path d="M32 14v26c0 4-3 7-7 7s-7-3-7-7 3-7 7-7" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 14c2 6 6 8 10 8" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <h3>Тик токер года</h3>
+        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" src="" alt=""><div class="selected-nominee-name"></div></div>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -1715,10 +1932,10 @@ header{
     <span class="close-modal" onclick="closeModal('nomination-modal')">×</span>
     <h2 class="modal-title" id="modal-category-title">Номинация</h2>
     <p class="modal-subtitle" id="modal-category-subtitle">Выберите одного номинанта.</p>
+    <p class="modal-description" id="modal-category-description"></p>
     <div class="nominees-list" id="nominees-container"></div>
-
     <div class="modal-nav" id="modal-nav">
-      <div class="modal-nav-info" id="modal-nav-info">Номинация <b>1</b> из <b>9</b></div>
+      <div class="modal-nav-info" id="modal-nav-info">Номинация <b>1</b> из <b>13</b></div>
       <button class="modal-nav-btn prev-btn" id="modal-prev-btn" type="button" onclick="navigateNomination(-1)">
         <i class="fa-solid fa-arrow-left"></i> НАЗАД
       </button>
@@ -1735,12 +1952,8 @@ header{
     <div class="logout-confirm-text">ВЫЙТИ ИЗ АККАУНТА?</div>
     <div class="logout-confirm-sub">Вы уверены, что хотите покинуть зал?</div>
     <div class="logout-confirm-actions">
-      <button class="btn-yes" type="button" onclick="confirmLogout()">
-        <i class="fa-solid fa-check"></i> ДА, ВЫЙТИ
-      </button>
-      <button class="btn-no" type="button" onclick="closeModal('logout-modal')">
-        <i class="fa-solid fa-xmark"></i> ОТМЕНА
-      </button>
+      <button class="btn-yes" type="button" onclick="confirmLogout()"><i class="fa-solid fa-check"></i> ДА, ВЫЙТИ</button>
+      <button class="btn-no" type="button" onclick="closeModal('logout-modal')"><i class="fa-solid fa-xmark"></i> ОТМЕНА</button>
     </div>
   </div>
 </div>
@@ -1750,12 +1963,8 @@ header{
     <i class="fa-solid fa-shield-halved zv-club-confirm-icon"></i>
     <div class="zv-club-confirm-text">Вы хотите перейти на сайт <b>❈ ZV-CLUB ❈</b>?</div>
     <div class="zv-club-confirm-actions">
-      <button class="btn-go" type="button" onclick="goToZvClub()">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i> ПЕРЕЙТИ
-      </button>
-      <button class="btn-back" type="button" onclick="closeModal('zv-club-modal')">
-        <i class="fa-solid fa-arrow-left"></i> НАЗАД
-      </button>
+      <button class="btn-go" type="button" onclick="goToZvClub()"><i class="fa-solid fa-arrow-up-right-from-square"></i> ПЕРЕЙТИ</button>
+      <button class="btn-back" type="button" onclick="closeModal('zv-club-modal')"><i class="fa-solid fa-arrow-left"></i> НАЗАД</button>
     </div>
   </div>
 </div>
@@ -1785,14 +1994,9 @@ const IS_MOBILE = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || 
     const hue = 40 + Math.random() * 15;
     f.style.color = `hsl(${hue}, 90%, ${60 + Math.random() * 20}%)`;
     container.appendChild(f);
-    setTimeout(() => {
-      f.remove();
-      spawnFeather();
-    }, (18 + Math.random() * 12) * 1000);
+    setTimeout(() => { f.remove(); spawnFeather(); }, (18 + Math.random() * 12) * 1000);
   }
-  for(let i = 0; i < FEATHER_COUNT; i++){
-    setTimeout(spawnFeather, i * 900);
-  }
+  for(let i = 0; i < FEATHER_COUNT; i++){ setTimeout(spawnFeather, i * 900); }
 })();
 
 /* ===== Кристаллические частицы ===== */
@@ -1813,24 +2017,18 @@ const IS_MOBILE = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || 
     c.style.animationDuration = (8 + Math.random() * 10) + "s";
     c.style.animationDelay = (Math.random() * 6) + "s";
     container.appendChild(c);
-    setTimeout(() => {
-      c.remove();
-      spawnCrystal();
-    }, (14 + Math.random() * 10) * 1000);
+    setTimeout(() => { c.remove(); spawnCrystal(); }, (14 + Math.random() * 10) * 1000);
   }
-  for(let i = 0; i < 14; i++){
-    setTimeout(spawnCrystal, i * 700);
-  }
+  for(let i = 0; i < 14; i++){ setTimeout(spawnCrystal, i * 700); }
 })();
 
-/* ===== Кристаллические искры по экрану ===== */
+/* ===== Кристаллические искры ===== */
 (function sparklesInit(){
   if(IS_MOBILE) return;
   const SPARKLES = 8;
   for(let i = 0; i < SPARKLES; i++){
     const s = document.createElement("div");
-    s.className = "sparkle";
-    s.innerHTML = "✦";
+    s.className = "sparkle"; s.innerHTML = "✦";
     s.style.left = (Math.random() * 100) + "vw";
     s.style.top = (Math.random() * 100) + "vh";
     s.style.animationDelay = (Math.random() * 3) + "s";
@@ -1854,31 +2052,20 @@ document.addEventListener("click", (e) => {
 /* ===== Таймер ===== */
 (function countdownInit(){
   const END_DATE = new Date("2026-12-31T23:59:59+03:00").getTime();
-  const elDays    = document.getElementById("cd-days");
-  const elHours   = document.getElementById("cd-hours");
+  const elDays = document.getElementById("cd-days");
+  const elHours = document.getElementById("cd-hours");
   const elMinutes = document.getElementById("cd-minutes");
   const elSeconds = document.getElementById("cd-seconds");
   if(!elDays || !elHours || !elMinutes || !elSeconds) return;
   function pad(n){ return String(n).padStart(2, "0"); }
-  function flip(el){
-    if(!el) return;
-    el.classList.remove("flip");
-    void el.offsetWidth;
-    el.classList.add("flip");
-  }
+  function flip(el){ if(!el) return; el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip"); }
   let prev = { d:"", h:"", m:"", s:"" };
   function tick(){
     const now = Date.now();
     let diff = END_DATE - now;
-    if(diff <= 0){
-      elDays.textContent = "00";
-      elHours.textContent = "00";
-      elMinutes.textContent = "00";
-      elSeconds.textContent = "00";
-      return;
-    }
-    const days    = Math.floor(diff / 86400000);
-    const hours   = Math.floor((diff % 86400000) / 3600000);
+    if(diff <= 0){ elDays.textContent = "00"; elHours.textContent = "00"; elMinutes.textContent = "00"; elSeconds.textContent = "00"; return; }
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
     const minutes = Math.floor((diff % 3600000) / 60000);
     const seconds = Math.floor((diff % 60000) / 1000);
     const dStr = pad(days), hStr = pad(hours), mStr = pad(minutes), sStr = pad(seconds);
@@ -1894,10 +2081,7 @@ document.addEventListener("click", (e) => {
 /* ===== API ===== */
 function getSessionId(){
   let sid = sessionStorage.getItem("zvawards_sid");
-  if(!sid){
-    sid = "s_" + Math.random().toString(36).slice(2) + "_" + Date.now();
-    sessionStorage.setItem("zvawards_sid", sid);
-  }
+  if(!sid){ sid = "s_" + Math.random().toString(36).slice(2) + "_" + Date.now(); sessionStorage.setItem("zvawards_sid", sid); }
   return sid;
 }
 const SESSION_ID = getSessionId();
@@ -1906,32 +2090,14 @@ async function callAPI(action, params){
   params = params || {};
   try{
     const body = JSON.stringify({ action, params, t: Date.now() });
-    const res = await fetch(SHEETS_API, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: body,
-      redirect: "follow"
-    });
+    const res = await fetch(SHEETS_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, redirect: "follow" });
     const text = await res.text();
-    try { return JSON.parse(text); }
-    catch(e){ return { ok:false, error:"bad json: " + text.slice(0,200) }; }
-  }catch(e){
-    console.error("callAPI error:", e);
-    return { ok:false, error:String(e) };
-  }
+    try { return JSON.parse(text); } catch(e){ return { ok:false, error:"bad json: " + text.slice(0,200) }; }
+  }catch(e){ console.error("callAPI error:", e); return { ok:false, error:String(e) }; }
 }
-async function pingOnline(){
-  const r = await callAPI("ping", { sid: SESSION_ID });
-  if(r && r.ok && typeof r.online === "number") updateOnlineUI(r.online);
-}
-async function fetchOnline(){
-  const r = await callAPI("online", {});
-  if(r && r.ok && typeof r.online === "number") updateOnlineUI(r.online);
-}
-function updateOnlineUI(n){
-  const el = document.getElementById("online-count");
-  if(el) el.textContent = n;
-}
+async function pingOnline(){ const r = await callAPI("ping", { sid: SESSION_ID }); if(r && r.ok && typeof r.online === "number") updateOnlineUI(r.online); }
+async function fetchOnline(){ const r = await callAPI("online", {}); if(r && r.ok && typeof r.online === "number") updateOnlineUI(r.online); }
+function updateOnlineUI(n){ const el = document.getElementById("online-count"); if(el) el.textContent = n; }
 (function startOnline(){
   setTimeout(pingOnline, 1500);
   setInterval(pingOnline, IS_MOBILE ? 90000 : 30000);
@@ -1941,11 +2107,7 @@ function updateOnlineUI(n){
 /* ===== Sound ===== */
 const SoundFX = (()=>{
   let ctx = null;
-  function ensureCtx(){
-    if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ ctx = null; } }
-    if(ctx && ctx.state === "suspended") ctx.resume();
-    return ctx;
-  }
+  function ensureCtx(){ if(!ctx){ try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ ctx = null; } } if(ctx && ctx.state === "suspended") ctx.resume(); return ctx; }
   function tone(p){
     const c = ensureCtx(); if(!c) return;
     const freq = p.freq || 440, dur = p.dur || 0.1, type = p.type || "sine";
@@ -1963,13 +2125,10 @@ const SoundFX = (()=>{
   }
   return {
     click(){ tone({freq:520,dur:0.06,type:"triangle",vol:0.035,slide:680}); },
-    hover(){ return; },
     open(){ tone({freq:320,dur:0.22,type:"sine",vol:0.045,slide:780}); },
     close(){ tone({freq:560,dur:0.18,type:"sine",vol:0.035,slide:240}); },
     success(){ tone({freq:523.25,dur:0.18,type:"triangle",vol:0.05,when:0}); tone({freq:783.99,dur:0.28,type:"triangle",vol:0.055,when:0.16}); },
     error(){ tone({freq:180,dur:0.18,type:"sawtooth",vol:0.035,slide:90}); },
-    glitch(){ tone({freq:220,dur:0.08,type:"square",vol:0.05,slide:80}); },
-    switch(){ tone({freq:420,dur:0.05,type:"square",vol:0.02,slide:560}); },
     whoosh(){ tone({freq:200,dur:0.35,type:"sine",vol:0.03,slide:900}); },
     cancel(){ tone({freq:720,dur:0.14,type:"triangle",vol:0.045,slide:380}); },
     confirm(){ tone({freq:640,dur:0.08,type:"triangle",vol:0.04,slide:900}); },
@@ -2009,7 +2168,8 @@ const nomineesDatabase = {
     { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
     { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
     { name: "Maktraxer (Артём старший)", avatar: "https://i.ibb.co/Gvc0KhBY/2026-10-05-171405.png" },
-    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" }
+    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" },
+    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" }
   ],
   "Майнкрафтер года": [
     { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
@@ -2022,7 +2182,8 @@ const nomineesDatabase = {
     { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
     { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
     { name: "Тiмур (Тимур)", avatar: "https://i.ibb.co/JFgTmQ8b/2026-10-05-171422.png" },
-    { name: "FrozEn (Арсений)", avatar: "https://i.ibb.co/tpkhwdCP/images.png" }
+    { name: "FrozEn (Арсений)", avatar: "https://i.ibb.co/tpkhwdCP/images.png" },
+    { name: "Charkagryz (Егор)", avatar: "https://i.ibb.co/yBY1KdJX/2026-10-05-171454.png" }
   ],
   "Мультигеймер года": [
     { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
@@ -2036,7 +2197,8 @@ const nomineesDatabase = {
     { name: "ROBLOX", avatar: "https://i.ibb.co/VpNW8jp6/images.jpg", isGame: true },
     { name: "Meccha Chameleon", avatar: "https://i.ibb.co/jvs4cNv0/2026-10-05-173900.png", isGame: true },
     { name: "Counter Strike 2", avatar: "https://i.ibb.co/Q3pwKhXk/2026-10-05-173923.png", isGame: true },
-    { name: "SiGame", avatar: "https://i.ibb.co/8nBwS5z4/2026-10-05-173937.png", isGame: true }
+    { name: "SiGame", avatar: "https://i.ibb.co/8nBwS5z4/2026-10-05-173937.png", isGame: true },
+    { name: "Dub Together", avatar: "https://i.ibb.co/zWSvZkZg/2026-11-28-175831.png", isGame: true }
   ],
   "Актив года": [
     { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
@@ -2046,15 +2208,57 @@ const nomineesDatabase = {
     { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
     { name: "Charkagryz (Егор)", avatar: "https://i.ibb.co/yBY1KdJX/2026-10-05-171454.png" },
     { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" }
+  ],
+  "AFK года": [
+    { name: "Neverst (Назар)", avatar: "https://i.ibb.co/S48rRQvd/2026-10-05-171354.png" },
+    { name: "Пирожок (Степан)", avatar: "https://i.ibb.co/Zzp13zWY/2026-10-05-173207.png" },
+    { name: "Maktraxer (Артём старший)", avatar: "https://i.ibb.co/Gvc0KhBY/2026-10-05-171405.png" },
+    { name: "FrozEn (Арсений)", avatar: "https://i.ibb.co/tpkhwdCP/images.png" },
+    { name: "Тiмур (Тимур)", avatar: "https://i.ibb.co/JFgTmQ8b/2026-10-05-171422.png" }
+  ],
+  "Бот года": [
+    { name: "Обезьянки-бот", avatar: "https://i.ibb.co/Ngn0f23b/2026-11-28-180308.png" },
+    { name: "Dyno", avatar: "https://i.ibb.co/F4Xz5khC/2026-11-28-180351.png" },
+    { name: "Музыка из ВКонтакте", avatar: "https://i.ibb.co/mr3dP31N/2026-11-28-180439.png" }
+  ],
+  "Роблокс-режим года": [
+    { name: "Skibi defense", avatar: "https://i.ibb.co/HMs1S1D/no-Filter.webp", isGame: true },
+    { name: "Alliance Tower Defense", avatar: "https://i.ibb.co/HTB1fGMR/no-Filter.webp", isGame: true },
+    { name: "Jujutsu shenanigans", avatar: "https://i.ibb.co/vxszjKRz/11.webp", isGame: true },
+    { name: "Rivals", avatar: "https://i.ibb.co/VcgC6XKD/111no-Filter.webp", isGame: true },
+    { name: "Toilet Tower Defense", avatar: "https://i.ibb.co/rKYbDGBR/n22o-Filter.webp", isGame: true },
+    { name: "DOORS", avatar: "https://i.ibb.co/XrGbpQDR/n12o-Filter.webp", isGame: true }
+  ],
+  "Тик токер года": [
+    { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" },
+    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
+    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
+    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" }
   ]
 };
 
-/* Порядок номинаций для навигации */
+/* Описания номинаций */
+const nominationDescriptions = {
+  "ZV KING": "Король всего сервера ZV DS, тот человек, который поднял этот сервер с колен.",
+  "Фейл года": "Тупость данного человека невозможно было забыть.",
+  "Роблоксер года": "Человек, который провёл в этой игре более 70% времени, находясь в голосовом чате.",
+  "Харизма года": "Человек, от юмора которого чуть ли не рвались животы.",
+  "Майнкрафтер года": "Человек, который строил своё настроение лишь на кубах, проводя в этой игре огромное количество времени.",
+  "КСер года": "Симпл среди всех остальных в сфере стрелка, проведя довольно большое количество времени в игре Counter Strike 2.",
+  "Мультигеймер года": "Человек, исследовавший просторы различных игр на протяжении всего года.",
+  "Игра года": "Игра, о которой знал весь сервер, не увидеть, что в эту игру кто то играет нельзя было заметить.",
+  "Актив года": "Человек, который как не зайдёшь с кем то поболтать — он там.",
+  "AFK года": "Человек, который находится на сервере, но сам не знает, что он там есть.",
+  "Бот года": "Бот, которого использовали очень часто.",
+  "Роблокс-режим года": "Режим, в который играли участники сервера слишком много.",
+  "Тик токер года": "Тот, чьи видео разлетелись по всему серверу и не оставили никого равнодушным."
+};
+
+const EXTRA_NOMINATIONS = ["AFK года", "Бот года", "Роблокс-режим года", "Тик токер года"];
+
 const NOMINATION_ORDER = Object.keys(nomineesDatabase);
 
-function getNominationIndex(category){
-  return NOMINATION_ORDER.indexOf(category);
-}
+function getNominationIndex(category){ return NOMINATION_ORDER.indexOf(category); }
 
 const LS_VOTES = "zvawards_my_votes";
 const LS_USER = "zvawards_user";
@@ -2073,10 +2277,7 @@ async function sendVoteToSheet(payload){
     const text = await res.text();
     const data = JSON.parse(text);
     return data && data.ok === true;
-  }catch(e){
-    console.error("sendVoteToSheet error:", e);
-    return false;
-  }
+  }catch(e){ console.error("sendVoteToSheet error:", e); return false; }
 }
 async function deleteVoteFromSheet(category,email){ const r=await callAPI("delete",{category,email}); return r&&r.ok===true; }
 async function deleteAllVotesByEmail(email){ const r=await callAPI("deleteAll",{email}); return r&&r.ok===true; }
@@ -2111,26 +2312,44 @@ function onAuthClick(){
 }
 function renderFallbackGoogleButton(){
   let holder = document.getElementById("g-fallback");
-  if(!holder){
-    holder = document.createElement("div"); holder.id = "g-fallback";
-    holder.style.position = "fixed"; holder.style.top = "-9999px";
-    document.body.appendChild(holder);
-  }
+  if(!holder){ holder = document.createElement("div"); holder.id = "g-fallback"; holder.style.position = "fixed"; holder.style.top = "-9999px"; document.body.appendChild(holder); }
   holder.innerHTML = "";
   google.accounts.id.renderButton(holder, { type:"standard", theme:"outline", size:"large", width:300 });
   const btn = holder.querySelector('div[role="button"]') || holder.querySelector("button");
   if(btn) btn.click();
 }
-function handleGoogleCredential(response){
+function parseJwt(token){
+  const base64Url = token.split(".")[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  const jsonPayload = decodeURIComponent(atob(base64).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join(""));
+  return JSON.parse(jsonPayload);
+}
+async function handleGoogleCredential(response){
   try{
     const payload = parseJwt(response.credential);
     currentUser = { name: payload.name || payload.email, email: payload.email, picture: payload.picture || "" };
     localStorage.setItem(LS_USER, JSON.stringify(currentUser));
     updateAuthUI();
-    document.getElementById("reset-btn")?.classList.add("visible");
+    // Подтягиваем голоса с сервера при входе
+    await syncVotesFromServer();
     showToast("Вы вошли как " + currentUser.name, "success");
   }catch(e){ showToast("Ошибка входа через Google", "error"); console.error(e); }
 }
+
+// Синхронизация голосов с сервером (чтобы голоса не откатывались)
+async function syncVotesFromServer(){
+  if(!currentUser) return;
+  try{
+    const r = await callAPI("getVotes", { email: currentUser.email });
+    if(r && r.ok && r.votes && typeof r.votes === "object"){
+      userVotes = r.votes;
+      saveMyVotes(userVotes);
+      renderAllNominationCards();
+      if(currentNomination) renderNominees(currentNomination);
+    }
+  }catch(e){ console.error("syncVotesFromServer error:", e); }
+}
+
 function askLogout(){ closeProfileMenu(); SoundFX.click(); openModal("logout-modal"); }
 function confirmLogout(){ SoundFX.cancel(); closeModal("logout-modal"); doLogout(); }
 function doLogout(){
@@ -2139,7 +2358,7 @@ function doLogout(){
   userVotes = {};
   saveMyVotes(userVotes);
   updateAuthUI();
-  document.getElementById("reset-btn")?.classList.remove("visible");
+  renderAllNominationCards();
   if(window.google && google.accounts) google.accounts.id.disableAutoSelect();
   showToast("Вы вышли из аккаунта", "info");
 }
@@ -2154,12 +2373,7 @@ function updateAuthUI(){
     txt.textContent = currentUser.name;
     btn.classList.add("logged-in");
     let img = btn.querySelector("img.auth-mini-avatar");
-    if(!img){
-      img = document.createElement("img");
-      img.className = "auth-mini-avatar";
-      img.referrerPolicy = "no-referrer";
-      btn.insertBefore(img, txt);
-    }
+    if(!img){ img = document.createElement("img"); img.className = "auth-mini-avatar"; img.referrerPolicy = "no-referrer"; btn.insertBefore(img, txt); }
     img.src = currentUser.picture || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23444'/></svg>";
     if(icon) icon.style.display = "none";
     if(chevron) chevron.style.display = "";
@@ -2190,316 +2404,231 @@ function closeProfileMenu(){
 document.addEventListener("click", (e)=>{
   const menu = document.getElementById("profile-menu");
   const btn = document.getElementById("google-login-btn");
+  if(!menu || !btn) return;
   if(!menu.classList.contains("active")) return;
   if(menu.contains(e.target) || btn.contains(e.target)) return;
   closeProfileMenu();
 });
-function parseJwt(token){
-  const b = token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
-  return JSON.parse(decodeURIComponent(atob(b).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+
+/* ===== Модалки ===== */
+function openModal(id){ const m = document.getElementById(id); if(m) m.classList.add("active"); }
+function closeModal(id){ const m = document.getElementById(id); if(m) m.classList.remove("active"); }
+function handleModalBg(e, id){ if(e.target.id === id) closeModal(id); }
+function showZvClubConfirm(){ SoundFX.click(); openModal("zv-club-modal"); }
+function goToZvClub(){ window.open("https://zv-club.example.com", "_blank"); closeModal("zv-club-modal"); }
+function mascotClick(){ SoundFX.random(); }
+
+/* ===== Рендер карточек номинаций (выбранный номинант) ===== */
+function cardIdFor(category){
+  return "card-" + category.replace(/[\s\-]/g, "");
 }
-(function restore(){
-  try{
-    const raw = localStorage.getItem(LS_USER);
-    if(raw){
-      currentUser = JSON.parse(raw);
-      updateAuthUI();
-      document.getElementById("reset-btn")?.classList.add("visible");
+function renderAllNominationCards(){
+  NOMINATION_ORDER.forEach(category => {
+    const card = document.getElementById(cardIdFor(category));
+    if(!card) return;
+    const chosenName = userVotes[category];
+    const mini = card.querySelector(".selected-nominee-mini");
+    if(!mini) return;
+    if(chosenName){
+      const nominee = (nomineesDatabase[category] || []).find(n => n.name === chosenName);
+      if(nominee){
+        const img = mini.querySelector(".selected-nominee-avatar");
+        const nm = mini.querySelector(".selected-nominee-name");
+        if(img){ img.src = nominee.avatar; img.alt = nominee.name; }
+        if(nm) nm.textContent = nominee.name;
+        card.classList.add("has-selection");
+        return;
+      }
     }
-  }catch(e){}
-})();
-window.addEventListener("load", ()=>{
-  const t = setInterval(()=>{ if(window.google && google.accounts){ initGoogle(); clearInterval(t); } }, 300);
-});
-
-async function resetMyVotes(){
-  if(!currentUser){ showToast("Сначала войдите в Google-аккаунт.", "error"); return; }
-  if(!confirm("Сбросить ВСЕ ваши голоса?\n\nЭто удалит ВСЕ ваши строки из Google-таблицы.")) return;
-  SoundFX.cancel();
-  showToast("Удаляем ваши голоса с сервера...", "info");
-  const ok = await deleteAllVotesByEmail(currentUser.email);
-  userVotes = {};
-  saveMyVotes(userVotes);
-  if(ok) showToast("Все ваши голоса удалены с сервера!", "success");
-  else showToast("Локальный кэш очищен, но с сервером связи не было.", "error");
+    card.classList.remove("has-selection");
+  });
 }
 
-function openModal(id){ SoundFX.open(); document.getElementById(id).classList.add("active"); document.body.style.overflow = "hidden"; }
-function closeModal(id){ SoundFX.close(); document.getElementById(id).classList.remove("active"); document.body.style.overflow = ""; }
-function handleModalBg(e,id){ if(e.target.id === id) closeModal(id); }
-document.addEventListener("keydown", e=>{
-  if(e.key === "Escape"){
-    ["nomination-modal","logout-modal","zv-club-modal"].forEach(closeModal);
-  }
-});
-
-function escapeHtml(s){
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
-}
-
-/* ===== ОТКРЫТИЕ НОМИНАЦИИ ===== */
+/* ===== Открытие номинации ===== */
 function openNomination(category){
-  SoundFX.click();
-  if(!currentUser){ showToast("Для голосования необходимо войти в Google аккаунт!", "error"); onAuthClick(); return; }
+  if(!currentUser){ showToast("Сначала войдите через Google", "error"); return; }
+  SoundFX.open();
   currentNomination = category;
+  const modal = document.getElementById("nomination-modal");
+  const isExtra = EXTRA_NOMINATIONS.includes(category);
+  modal.classList.toggle("extra-theme", isExtra);
+  renderNominationModal(category);
+  modal.classList.add("active");
+}
+
+function renderNominationModal(category){
   const title = document.getElementById("modal-category-title");
+  const subtitle = document.getElementById("modal-category-subtitle");
+  const desc = document.getElementById("modal-category-description");
+  const container = document.getElementById("nominees-container");
+
   title.textContent = category;
   title.classList.toggle("king-title", category === "ZV KING");
-  refreshNominationUI(category);
-  updateNavUI();
-  openModal("nomination-modal");
+  subtitle.innerHTML = 'Выберите одного номинанта. <b class="gold">1 голос</b> на номинацию.';
+  desc.textContent = nominationDescriptions[category] || "";
+
+  renderNominees(category);
+  updateModalNav();
 }
 
-/* ===== НАВИГАЦИЯ С ПЛАВНОЙ АНИМАЦИЕЙ ===== */
-function navigateNomination(direction){
-  if(!currentNomination) return;
-  const idx = getNominationIndex(currentNomination);
-  if(idx === -1) return;
-  const newIdx = idx + direction;
-  if(newIdx < 0 || newIdx >= NOMINATION_ORDER.length){
-    if(direction > 0){
-      SoundFX.close();
-      closeModal("nomination-modal");
-      showToast("Вы прошли все номинации! Спасибо за голосование!", "success");
+function renderNominees(category){
+  const container = document.getElementById("nominees-container");
+  container.innerHTML = "";
+  const nominees = nomineesDatabase[category] || [];
+  const chosen = userVotes[category] || null;
+
+  nominees.forEach((nominee, idx) => {
+    const card = document.createElement("div");
+    card.className = "nominee-card" + (nominee.isGame ? " game-card" : "");
+    if(category === "ZV KING") card.classList.add("king-nominee");
+    if(chosen && chosen === nominee.name) card.classList.add("chosen");
+    if(chosen && chosen !== nominee.name) card.classList.add("locked");
+
+    let avatarHTML;
+    if(nominee.isGame){
+      avatarHTML = `<div class="nominee-avatar game-banner"><img src="${nominee.avatar}" alt="${nominee.name}" loading="lazy" referrerpolicy="no-referrer"></div>`;
+    } else {
+      avatarHTML = `<div class="nominee-avatar"><img src="${nominee.avatar}" alt="${nominee.name}" loading="lazy" referrerpolicy="no-referrer"></div>`;
     }
-    return;
-  }
-  const newCategory = NOMINATION_ORDER[newIdx];
-  SoundFX.switch();
-  currentNomination = newCategory;
 
-  const listEl = document.getElementById("nominees-container");
-  const titleEl = document.getElementById("modal-category-title");
+    let actionsHTML;
+    if(chosen === nominee.name){
+      actionsHTML = `<button class="vote-action-btn cancel-btn" type="button" onclick="cancelVote('${escapeAttr(category)}','${escapeAttr(nominee.name)}')"><i class="fa-solid fa-xmark"></i> ОТМЕНИТЬ</button>`;
+    } else if(chosen){
+      actionsHTML = `<button class="vote-action-btn" type="button" disabled>ЗАБЛОКИРОВАНО</button>`;
+    } else {
+      actionsHTML = `<button class="vote-action-btn" type="button" onclick="castVote('${escapeAttr(category)}','${escapeAttr(nominee.name)}')"><i class="fa-solid fa-feather"></i> ВЫБРАТЬ</button>`;
+    }
 
-  // Сброс классов анимации
-  listEl.classList.remove("slide-from-right", "slide-from-left");
-  titleEl.classList.remove("slide-from-right", "slide-from-left");
-
-  // Принудительный reflow для перезапуска анимации
-  void listEl.offsetWidth;
-  void titleEl.offsetWidth;
-
-  // Устанавливаем заголовок
-  titleEl.textContent = newCategory;
-  titleEl.classList.toggle("king-title", newCategory === "ZV KING");
-
-  // Направление анимации: если direction > 0 (Далее) — слайд справа, иначе слева
-  const animClass = direction > 0 ? "slide-from-right" : "slide-from-left";
-  titleEl.classList.add(animClass);
-
-  // Обновляем список и применяем класс к нему
-  refreshNominationUI(newCategory);
-  listEl.classList.add(animClass);
-
-  updateNavUI();
-}
-
-function updateNavUI(){
-  const idx = getNominationIndex(currentNomination);
-  const total = NOMINATION_ORDER.length;
-  const prevBtn = document.getElementById("modal-prev-btn");
-  const nextBtn = document.getElementById("modal-next-btn");
-  const info = document.getElementById("modal-nav-info");
-
-  info.innerHTML = 'Номинация <b>' + (idx + 1) + '</b> из <b>' + total + '</b>';
-
-  if(idx === 0){
-    prevBtn.style.display = "none";
-  } else {
-    prevBtn.style.display = "";
-  }
-
-  if(idx === total - 1){
-    // Последняя номинация — вместо "Далее" делаем "Завершить"
-    nextBtn.classList.add("finish-btn");
-    nextBtn.innerHTML = 'ЗАВЕРШИТЬ <i class="fa-solid fa-check"></i>';
-  } else {
-    nextBtn.classList.remove("finish-btn");
-    nextBtn.innerHTML = 'ДАЛЕЕ <i class="fa-solid fa-arrow-right"></i>';
-  }
-}
-
-function buildNomineeCard(o){
-  const card = document.createElement("div");
-  card.className = "nominee-card";
-  if(o.isKing) card.classList.add("king-nominee");
-  if(o.isGame) card.classList.add("game-card");
-  if(!IS_MOBILE) card.style.animationDelay = (o.idx * 0.05) + "s";
-  card.dataset.name = o.name;
-  if(o.isChosen) card.classList.add("chosen");
-  if(o.isLocked) card.classList.add("locked");
-
-  const avatar = document.createElement("div");
-  avatar.className = "nominee-avatar";
-  if(o.isGame) avatar.classList.add("game-banner");
-
-  if(o.avatar){
-    const img = document.createElement("img");
-    img.src = o.avatar;
-    img.alt = o.name;
-    img.loading = "lazy";
-    img.referrerPolicy = "no-referrer";
-    avatar.appendChild(img);
-  } else {
-    const icon = document.createElement("i");
-    icon.className = o.isKing ? "fa-solid fa-crown" : "fa-solid fa-user";
-    avatar.appendChild(icon);
-  }
-
-  const nm = document.createElement("div");
-  nm.className = "nominee-name"; nm.textContent = o.name;
-
-  const actions = document.createElement("div");
-  actions.className = "vote-actions";
-
-  if(o.isChosen){
-    const btn = document.createElement("button");
-    btn.className = "vote-action-btn cancel-btn";
-    btn.type = "button";
-    btn.innerHTML = '<i class="fa-solid fa-rotate-left"></i> ОТМЕНИТЬ ВЫБОР';
-    btn.addEventListener("click", (e)=>{ e.stopPropagation(); cancelVote(o.category, o.name); });
-    actions.appendChild(btn);
-  } else if(o.isLocked){
-    const btn = document.createElement("button");
-    btn.className = "vote-action-btn";
-    btn.type = "button";
-    btn.textContent = "ГОЛОС ОТДАН";
-    btn.disabled = true;
-    actions.appendChild(btn);
-  } else {
-    const btn = document.createElement("button");
-    btn.className = "vote-action-btn";
-    btn.type = "button";
-    btn.textContent = "ПРОГОЛОСОВАТЬ";
-    btn.addEventListener("click", (e)=>{ e.stopPropagation(); SoundFX.click(); showConfirmActions(actions, o.category, o.name); });
-    actions.appendChild(btn);
-  }
-
-  card.appendChild(avatar); card.appendChild(nm); card.appendChild(actions);
-  return card;
-}
-
-function showConfirmActions(actionsEl, category, name){
-  actionsEl.innerHTML = "";
-  const confirmBtn = document.createElement("button");
-  confirmBtn.className = "vote-confirm-btn";
-  confirmBtn.type = "button";
-  confirmBtn.textContent = "ПОДТВЕРДИТЬ";
-  confirmBtn.addEventListener("click", async (ev)=>{
-    ev.stopPropagation();
-    SoundFX.confirm();
-    await submitVote(category, name);
+    card.innerHTML = `${avatarHTML}<div class="nominee-name">${nominee.name}</div><div class="vote-actions">${actionsHTML}</div>`;
+    container.appendChild(card);
   });
-  const cancelBtn = document.createElement("button");
-  cancelBtn.className = "vote-cancel-small";
-  cancelBtn.type = "button";
-  cancelBtn.textContent = "ОТМЕНА";
-  cancelBtn.addEventListener("click", (ev)=>{ ev.stopPropagation(); SoundFX.cancel(); refreshNominationUI(category); });
-  actionsEl.appendChild(confirmBtn);
-  actionsEl.appendChild(cancelBtn);
 }
 
-async function submitVote(category, name){
-  if(!currentUser){ showToast("Для голосования необходимо войти в Google аккаунт!", "error"); return; }
-  if(userVotes[category]){ showToast("Вы уже голосовали в этой номинации! Сначала отмените выбор.", "error"); return; }
-  const now = new Date();
-  const timeStr = now.toLocaleString("ru-RU", { day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit" });
-  userVotes[category] = name;
+function escapeAttr(s){ return String(s).replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
+
+/* ===== Голосование ===== */
+async function castVote(category, nomineeName){
+  if(!currentUser){ showToast("Сначала войдите через Google", "error"); return; }
+  if(userVotes[category]){ showToast("Вы уже голосовали в этой номинации", "error"); return; }
+  SoundFX.confirm();
+
+  // Оптимистично сохраняем локально
+  userVotes[category] = nomineeName;
   saveMyVotes(userVotes);
-  refreshNominationUI(category);
-  const ok = await sendVoteToSheet({ time: timeStr, category, nominee: name, user: currentUser.name, email: currentUser.email });
-  if(ok) showToast("Спасибо за ваш голос!", "success");
-  else {
-    delete userVotes[category]; saveMyVotes(userVotes); refreshNominationUI(category);
-    showToast("Не удалось отправить голос. Проверьте интернет.", "error");
+  renderNominees(category);
+  renderAllNominationCards();
+
+  const ok = await sendVoteToSheet({
+    action: "vote",
+    category,
+    nominee: nomineeName,
+    email: currentUser.email,
+    name: currentUser.name,
+    avatar: currentUser.picture || ""
+  });
+
+  if(!ok){
+    // Откат
+    delete userVotes[category];
+    saveMyVotes(userVotes);
+    renderNominees(category);
+    renderAllNominationCards();
+    showToast("Не удалось сохранить голос. Попробуйте ещё раз.", "error");
+  } else {
+    showToast("Голос за «" + nomineeName + "» учтён!", "success");
   }
 }
 
-async function cancelVote(category, name){
-  if(!currentUser){ showToast("Необходимо войти в Google аккаунт!", "error"); return; }
-  if(userVotes[category] !== name) return;
+async function cancelVote(category, nomineeName){
+  if(!currentUser) return;
+  SoundFX.cancel();
+  const prev = userVotes[category];
   delete userVotes[category];
   saveMyVotes(userVotes);
-  refreshNominationUI(category);
+  renderNominees(category);
+  renderAllNominationCards();
+
   const ok = await deleteVoteFromSheet(category, currentUser.email);
-  SoundFX.cancel();
-  if(ok) showToast("Выбор отменён, голос удалён из таблицы.", "info");
-  else showToast("Выбор отменён локально, но с сервера удалить не удалось.", "info");
+  if(!ok){
+    userVotes[category] = prev;
+    saveMyVotes(userVotes);
+    renderNominees(category);
+    renderAllNominationCards();
+    showToast("Не удалось отменить голос", "error");
+  } else {
+    showToast("Голос отменён", "info");
+  }
 }
 
-function refreshNominationUI(category){
-  const container = document.getElementById("nominees-container");
-  const subtitle = document.getElementById("modal-category-subtitle");
-  const nominees = nomineesDatabase[category] || [];
-  const alreadyVoted = userVotes[category];
-  const isKing = category === "ZV KING";
-  container.innerHTML = "";
-  nominees.forEach((nomineeObj, idx)=>{
-    const name = typeof nomineeObj === "string" ? nomineeObj : nomineeObj.name;
-    const avatar = typeof nomineeObj === "string" ? null : nomineeObj.avatar;
-    const isGame = typeof nomineeObj === "string" ? false : !!nomineeObj.isGame;
-    container.appendChild(buildNomineeCard({ category, name, avatar, isGame, isKing, isChosen: alreadyVoted === name, isLocked: !!alreadyVoted && alreadyVoted !== name, idx }));
-  });
-  if(alreadyVoted) subtitle.innerHTML = 'Ваш выбор: <b class="' + (isKing ? "gold" : "") + '">' + escapeHtml(alreadyVoted) + '</b>.';
-  else subtitle.textContent = "Выберите одного номинанта. Выбор можно отменить до закрытия окна.";
+/* ===== Навигация по номинациям ===== */
+function updateModalNav(){
+  const idx = getNominationIndex(currentNomination);
+  const total = NOMINATION_ORDER.length;
+  const info = document.getElementById("modal-nav-info");
+  if(info) info.innerHTML = `Номинация <b>${idx + 1}</b> из <b>${total}</b>`;
+
+  const prevBtn = document.getElementById("modal-prev-btn");
+  const nextBtn = document.getElementById("modal-next-btn");
+  if(prevBtn) prevBtn.disabled = idx <= 0;
+  if(nextBtn){
+    if(idx >= total - 1){
+      nextBtn.classList.remove("next-btn");
+      nextBtn.classList.add("finish-btn");
+      nextBtn.innerHTML = '<i class="fa-solid fa-check"></i> ЗАВЕРШИТЬ';
+    } else {
+      nextBtn.classList.add("next-btn");
+      nextBtn.classList.remove("finish-btn");
+      nextBtn.innerHTML = 'ДАЛЕЕ <i class="fa-solid fa-arrow-right"></i>';
+    }
+  }
 }
 
-function showZvClubConfirm(){ SoundFX.click(); openModal("zv-club-modal"); }
-function goToZvClub(){
-  SoundFX.success();
-  closeModal("zv-club-modal");
-  window.open("https://ccproxy111-ai.github.io/ZV-CLUB/", "_blank");
+function navigateNomination(dir){
+  const idx = getNominationIndex(currentNomination);
+  const total = NOMINATION_ORDER.length;
+  if(dir === 1 && idx >= total - 1){
+    // Завершить
+    SoundFX.success();
+    closeModal("nomination-modal");
+    showToast("Вы просмотрели все номинации!", "success");
+    return;
+  }
+  const nextIdx = idx + dir;
+  if(nextIdx < 0 || nextIdx >= total) return;
+  SoundFX.click();
+  currentNomination = NOMINATION_ORDER[nextIdx];
+  const modal = document.getElementById("nomination-modal");
+  modal.classList.toggle("extra-theme", EXTRA_NOMINATIONS.includes(currentNomination));
+  renderNominationModal(currentNomination);
+  // Анимация
+  const list = document.getElementById("nominees-container");
+  list.classList.remove("slide-from-right", "slide-from-left");
+  void list.offsetWidth;
+  list.classList.add(dir > 0 ? "slide-from-right" : "slide-from-left");
 }
 
-function mascotClick(){
-  SoundFX.random();
-  const btn = document.getElementById("mascot-btn");
-  btn.style.transform = "scale(1.3) rotate(-15deg)";
-  setTimeout(()=>{ btn.style.transform = ""; }, 200);
-  const phrases = ["За короля!", "Слава!", "ZOV!", "⚔", "🛡", "🏆", "Победа!"];
-  const p = phrases[Math.floor(Math.random()*phrases.length)];
-  const label = document.createElement("div");
-  label.textContent = p;
-  label.style.position = "fixed";
-  label.style.left = (btn.getBoundingClientRect().left + 50) + "px";
-  label.style.top = (btn.getBoundingClientRect().top - 10) + "px";
-  label.style.color = "#ffd700";
-  label.style.fontWeight = "900";
-  label.style.fontFamily = "'Cinzel Decorative', serif";
-  label.style.fontSize = "18px";
-  label.style.textShadow = "0 0 14px rgba(255,215,0,1), 0 0 28px rgba(184,224,255,.7), 0 2px 4px rgba(0,0,0,1)";
-  label.style.pointerEvents = "none";
-  label.style.zIndex = "100";
-  label.style.transition = "transform 1.2s ease-out, opacity 1.2s";
-  document.body.appendChild(label);
-  requestAnimationFrame(()=>{
-    label.style.transform = "translateY(-80px) scale(1.2)";
-    label.style.opacity = "0";
-  });
-  setTimeout(()=>label.remove(), 1300);
-}
+/* ===== Инициализация ===== */
+document.addEventListener("DOMContentLoaded", () => {
+  const stored = localStorage.getItem(LS_USER);
+  if(stored){
+    try{
+      currentUser = JSON.parse(stored);
+      updateAuthUI();
+      syncVotesFromServer();
+    }catch(e){}
+  }
+  renderAllNominationCards();
 
-/* ===== Параллакс номинаций ===== */
-if(!IS_MOBILE){
-  document.querySelectorAll(".nomination-card:not(.king-card)").forEach(card=>{
-    let rafId = null;
-    card.addEventListener("mousemove", (e)=>{
-      const r = card.getBoundingClientRect();
-      const tx = (e.clientX - r.left) / r.width - 0.5;
-      const ty = (e.clientY - r.top) / r.height - 0.5;
-      if(rafId) return;
-      rafId = requestAnimationFrame(()=>{
-        rafId = null;
-        card.style.transform = 'perspective(700px) rotateY(' + (tx*14) + 'deg) rotateX(' + (-ty*14) + 'deg) translateY(-12px) scale(1.05)';
-      });
-    });
-    card.addEventListener("mouseleave", ()=>{
-      if(rafId){ cancelAnimationFrame(rafId); rafId = null; }
-      card.style.transform = "";
-    });
-  });
-}
+  // Google init
+  const tryInit = setInterval(()=>{
+    if(window.google && google.accounts){
+      initGoogle();
+      clearInterval(tryInit);
+    }
+  }, 300);
+  setTimeout(()=>clearInterval(tryInit), 10000);
+});
 </script>
-
 </body>
 </html>
