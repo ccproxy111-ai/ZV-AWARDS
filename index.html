@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=MedievalSharp&family=Uncial+Antiqua&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root{
   --gold:#d4af37;
@@ -423,6 +422,131 @@ header{
   animation:fadeUp 1.5s ease .3s both;
 }
 
+/* ===== Большое поле "ГОЛОСОВАНИЕ ЗАКРЫТО!!!" ===== */
+.voting-closed-banner{
+  margin-bottom:28px;
+  padding:40px 60px;
+  border-radius:24px;
+  background:linear-gradient(160deg, rgba(42,22,8,.95), rgba(15,8,3,.98));
+  border:3px solid var(--gold-bright);
+  box-shadow:
+    0 0 60px rgba(255,215,0,.7),
+    0 0 120px rgba(255,215,0,.4),
+    0 0 180px rgba(184,224,255,.25),
+    inset 0 0 60px rgba(255,215,0,.15);
+  position:relative;
+  z-index:2;
+  animation:closedPulse 2.5s ease-in-out infinite;
+  transition:all .4s;
+}
+@keyframes closedPulse{
+  0%,100%{box-shadow:0 0 50px rgba(255,215,0,.6), 0 0 100px rgba(255,215,0,.35), 0 0 160px rgba(184,224,255,.2), inset 0 0 50px rgba(255,215,0,.12)}
+  50%{box-shadow:0 0 90px rgba(255,215,0,.95), 0 0 180px rgba(255,215,0,.6), 0 0 260px rgba(184,224,255,.4), inset 0 0 80px rgba(255,215,0,.25)}
+}
+.voting-closed-banner::before{
+  content:"✦";
+  position:absolute;
+  top:50%;left:24px;transform:translateY(-50%);
+  font-size:28px;
+  color:var(--crystal-1);
+  text-shadow:0 0 16px rgba(184,224,255,1), 0 0 32px rgba(212,240,255,.7);
+  animation:sparklePulse 2s ease-in-out infinite;
+}
+.voting-closed-banner::after{
+  content:"✦";
+  position:absolute;
+  top:50%;right:24px;transform:translateY(-50%);
+  font-size:28px;
+  color:var(--crystal-1);
+  text-shadow:0 0 16px rgba(184,224,255,1), 0 0 32px rgba(212,240,255,.7);
+  animation:sparklePulse 2s ease-in-out infinite;
+  animation-delay:1s;
+}
+.voting-closed-text{
+  font-family:'Cinzel Decorative','Cinzel',serif;
+  font-size:clamp(26px, 4.5vw, 52px);
+  font-weight:900;
+  letter-spacing:6px;
+  text-transform:uppercase;
+  line-height:1.15;
+  background:linear-gradient(180deg, #fff8dc 0%, var(--gold-bright) 30%, var(--gold-light) 55%, var(--gold) 80%, var(--gold-dark) 100%);
+  background-size:100% 200%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 15px rgba(255,215,0,.95)) drop-shadow(0 0 30px rgba(184,224,255,.5)) drop-shadow(0 3px 6px rgba(0,0,0,.95));
+  animation:closedTextShine 3s ease-in-out infinite;
+}
+@keyframes closedTextShine{
+  0%,100%{background-position:0% 0%}
+  50%{background-position:0% 100%}
+}
+
+/* ===== Блок итогов ===== */
+.results-announcement{
+  margin-bottom:28px;
+  padding:28px 44px;
+  border-radius:20px;
+  background:linear-gradient(160deg, rgba(42,22,8,.85), rgba(15,8,3,.95));
+  border:2px solid var(--gold);
+  box-shadow:
+    0 0 40px rgba(212,175,55,.35),
+    0 0 80px rgba(212,175,55,.15),
+    0 0 120px rgba(184,224,255,.15),
+    inset 0 0 30px rgba(212,175,55,.08);
+  position:relative;
+  z-index:2;
+  animation:cdWrapPulse 3s ease-in-out infinite;
+  transition:all .4s;
+  text-align:center;
+}
+.results-announcement:hover{
+  border-color:var(--gold-bright);
+  box-shadow:
+    0 0 60px rgba(255,215,0,.6),
+    0 0 120px rgba(255,215,0,.3),
+    0 0 180px rgba(184,224,255,.25),
+    inset 0 0 50px rgba(212,175,55,.15);
+}
+.results-announcement::before,.results-announcement::after{
+  content:"❈";
+  position:absolute;
+  top:50%;transform:translateY(-50%);
+  font-size:22px;color:var(--crystal-1);
+  text-shadow:0 0 12px rgba(184,224,255,1), 0 0 24px rgba(212,240,255,.6);
+  animation:sparklePulse 2.5s ease-in-out infinite;
+}
+.results-announcement::before{left:14px}
+.results-announcement::after{right:14px; animation-delay:1.2s}
+.results-label{
+  font-family:'Cinzel',serif;
+  font-size:clamp(11px,1.3vw,14px);
+  font-weight:700;letter-spacing:5px;text-transform:uppercase;
+  color:var(--gold-light);
+  text-shadow:0 0 12px rgba(212,175,55,.7), 0 0 24px rgba(184,224,255,.3);
+  margin-bottom:12px;
+}
+.results-date{
+  font-family:'Cinzel Decorative','Cinzel',serif;
+  font-size:clamp(24px, 3.6vw, 42px);
+  font-weight:900;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  background:linear-gradient(180deg, var(--gold-bright) 0%, var(--crystal-2) 25%, var(--gold-light) 45%, var(--gold) 70%, var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 15px rgba(255,215,0,.8)) drop-shadow(0 0 25px rgba(184,224,255,.4)) drop-shadow(0 2px 4px rgba(0,0,0,.95));
+}
+.results-sub{
+  margin-top:10px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(13px, 1.6vw, 17px);
+  color:var(--gold-light);
+  opacity:.9;
+  letter-spacing:.5px;
+}
+
 .countdown-wrap{
   display:flex;flex-direction:column;align-items:center;gap:14px;
   margin-bottom:28px;padding:24px 38px;
@@ -623,286 +747,6 @@ header{
 }
 @keyframes linePulse{0%,100%{width:120px;opacity:.7}50%{width:220px;opacity:1}}
 
-/* ===== ZV-KING Мега-выделяющаяся секция ===== */
-.king-section{
-  display:flex;justify-content:center;
-  margin-bottom:80px;
-  position:relative;
-  padding:40px 20px;
-}
-.king-section::before{
-  content:"";
-  position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 50%, rgba(255,215,0,.15), transparent 60%);
-  animation:kingAuraPulse 4s ease-in-out infinite;
-  pointer-events:none;
-}
-@keyframes kingAuraPulse{
-  0%,100%{opacity:.5; transform:scale(1)}
-  50%{opacity:1; transform:scale(1.1)}
-}
-
-.nomination-card.king-card{
-  max-width:480px;width:100%;
-  position:relative;
-  border:3px solid var(--gold-bright);
-  background:linear-gradient(135deg, rgba(139,105,20,.5), rgba(15,8,3,.98) 50%, rgba(139,105,20,.45));
-  border-radius:24px;
-  aspect-ratio:auto;
-  padding:60px 40px 40px;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  cursor:pointer;
-  overflow:hidden;
-  box-shadow:
-    0 0 60px rgba(255,215,0,.7),
-    0 0 120px rgba(255,215,0,.4),
-    0 0 180px rgba(184,224,255,.25),
-    inset 0 0 60px rgba(255,215,0,.15);
-  animation:kingCardFloat 4s ease-in-out infinite, kingCardGlow 2.5s ease-in-out infinite;
-  transition:all .5s cubic-bezier(.175,.885,.32,1.275);
-}
-@keyframes kingCardFloat{
-  0%,100%{transform:translateY(0) rotate(-.5deg)}
-  50%{transform:translateY(-12px) rotate(.5deg)}
-}
-@keyframes kingCardGlow{
-  0%,100%{box-shadow:0 0 60px rgba(255,215,0,.6), 0 0 120px rgba(255,215,0,.35), 0 0 180px rgba(184,224,255,.2), inset 0 0 60px rgba(255,215,0,.12)}
-  50%{box-shadow:0 0 100px rgba(255,215,0,.95), 0 0 180px rgba(255,215,0,.6), 0 0 260px rgba(184,224,255,.4), inset 0 0 80px rgba(255,215,0,.25)}
-}
-
-.king-card::before{
-  content:"";
-  position:absolute;inset:-2px;
-  border-radius:26px;
-  background:conic-gradient(from 0deg, transparent 0deg, var(--gold-bright) 60deg, var(--crystal-2) 120deg, transparent 180deg, var(--gold-bright) 240deg, var(--crystal-2) 300deg, transparent 360deg);
-  z-index:-1;
-  animation:kingBorderRotate 4s linear infinite;
-  filter:blur(2px);
-  opacity:.7;
-}
-@keyframes kingBorderRotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-
-/* Корона */
-.king-card>i{
-  color:var(--gold-bright) !important;
-  font-size:80px;
-  text-shadow:0 0 25px rgba(255,215,0,1), 0 0 50px rgba(255,215,0,.8), 0 0 90px rgba(255,215,0,.5), 0 0 130px rgba(184,224,255,.4) !important;
-  animation:crownFloat 3s ease-in-out infinite, crownShine 2s ease-in-out infinite !important;
-  transition:none;
-  position:relative;z-index:2;
-  margin-bottom:10px;
-}
-@keyframes crownFloat{
-  0%,100%{transform:translateY(0) scale(1) rotate(-3deg);filter:drop-shadow(0 0 20px rgba(255,215,0,.95))}
-  50%{transform:translateY(-10px) scale(1.08) rotate(3deg);filter:drop-shadow(0 0 40px rgba(255,215,0,1))}
-}
-@keyframes crownShine{
-  0%,100%{filter:drop-shadow(0 0 20px rgba(255,215,0,.95)) drop-shadow(0 0 40px rgba(255,215,0,.6))}
-  50%{filter:drop-shadow(0 0 40px rgba(255,215,0,1)) drop-shadow(0 0 80px rgba(184,224,255,.7))}
-}
-
-/* Кольца вокруг короны */
-.king-card .crown-rings{
-  position:absolute;
-  top:50%;left:50%;
-  transform:translate(-50%,-50%);
-  width:200px;height:200px;
-  border-radius:50%;
-  border:1px dashed rgba(184,224,255,.4);
-  animation:crownRingSpin 12s linear infinite;
-  pointer-events:none;
-}
-.king-card .crown-rings::before{
-  content:"";
-  position:absolute;
-  inset:20px;
-  border-radius:50%;
-  border:1px dashed rgba(255,215,0,.3);
-  animation:crownRingSpin 8s linear infinite reverse;
-}
-@keyframes crownRingSpin{0%{transform:translate(-50%,-50%) rotate(0deg)}100%{transform:translate(-50%,-50%) rotate(360deg)}}
-
-.king-card h3{
-  color:var(--gold-bright);
-  text-shadow:0 0 20px rgba(255,215,0,1), 0 0 40px rgba(184,224,255,.5), 0 2px 4px rgba(0,0,0,.9);
-  position:relative;z-index:2;
-  font-size:32px;
-  letter-spacing:6px;
-  font-family:'Cinzel Decorative','Uncial Antiqua',serif;
-  animation:kingTitleShine 3s ease-in-out infinite;
-  margin-top:10px;
-}
-@keyframes kingTitleShine{
-  0%,100%{text-shadow:0 0 20px rgba(255,215,0,1), 0 0 40px rgba(184,224,255,.4), 0 2px 4px rgba(0,0,0,.9)}
-  50%{text-shadow:0 0 35px rgba(255,215,0,1), 0 0 70px rgba(184,224,255,.8), 0 0 100px rgba(255,215,0,.5), 0 2px 4px rgba(0,0,0,.9)}
-}
-.king-card .king-label{
-  position:absolute;top:22px;left:0;right:0;text-align:center;
-  font-size:12px;font-family:'Cinzel',serif;letter-spacing:5px;
-  color:var(--crystal-1);
-  text-shadow:0 0 14px rgba(184,224,255,1), 0 0 28px rgba(212,240,255,.6);
-  z-index:2;
-  animation:decorationPulse 2.5s ease-in-out infinite;
-}
-
-/* Кристаллы вокруг королевской карточки */
-.king-crystals{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  z-index:3;
-  overflow:hidden;
-  border-radius:24px;
-}
-.king-crystal{
-  position:absolute;
-  color:var(--crystal-1);
-  filter:drop-shadow(0 0 8px rgba(184,224,255,1)) drop-shadow(0 0 16px rgba(212,240,255,.6));
-  animation:kingCrystalFloat 3s ease-in-out infinite;
-  opacity:.9;
-}
-.king-crystal:nth-child(1){top:15%;left:8%;font-size:20px;animation-delay:0s}
-.king-crystal:nth-child(2){top:25%;right:10%;font-size:16px;animation-delay:.6s}
-.king-crystal:nth-child(3){bottom:25%;left:12%;font-size:18px;animation-delay:1.2s}
-.king-crystal:nth-child(4){bottom:15%;right:8%;font-size:22px;animation-delay:1.8s}
-.king-crystal:nth-child(5){top:50%;left:5%;font-size:14px;animation-delay:2.4s}
-.king-crystal:nth-child(6){top:55%;right:6%;font-size:15px;animation-delay:3s}
-@keyframes kingCrystalFloat{
-  0%,100%{transform:translateY(0) rotate(0deg) scale(1); opacity:.7}
-  50%{transform:translateY(-10px) rotate(180deg) scale(1.2); opacity:1}
-}
-
-.king-card:hover{
-  border-color:#fff8dc;
-  transform:translateY(-15px) scale(1.05) rotate(0);
-  box-shadow:
-    0 0 120px rgba(255,215,0,1),
-    0 0 200px rgba(255,215,0,.7),
-    0 0 300px rgba(184,224,255,.5),
-    inset 0 0 100px rgba(255,215,0,.3);
-}
-.king-card:hover>i{
-  transform:scale(1.15) rotate(0);
-  animation-play-state:paused;
-}
-
-/* ===== Обычные номинации ===== */
-.nominations-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-  gap:30px;
-  margin-bottom:80px;
-}
-.nomination-card{
-  background:linear-gradient(160deg, rgba(42,22,8,.85) 0%, rgba(15,8,3,.95) 100%);
-  border:2px solid var(--gold-dark);
-  border-radius:18px;
-  aspect-ratio:1/1;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:24px 20px;text-align:center;cursor:pointer;
-  position:relative;overflow:hidden;
-  transition:transform .4s cubic-bezier(.175,.885,.32,1.275),border-color .3s,box-shadow .3s;
-  transform-style:preserve-3d;will-change:transform;
-  box-shadow:inset 0 0 30px rgba(0,0,0,.5);
-}
-.nomination-card::before{
-  content:"";
-  position:absolute;inset:0;border-radius:16px;
-  background:radial-gradient(circle at 50% 30%, rgba(255,215,0,.25), transparent 65%);
-  opacity:0;transition:opacity .4s ease;pointer-events:none;
-}
-.nomination-card::after{
-  content:"✦";
-  position:absolute;top:12px;right:14px;
-  color:var(--crystal-1);
-  font-size:12px;
-  opacity:.4;
-  text-shadow:0 0 8px var(--crystal-1);
-  animation:sparklePulse 2.5s ease-in-out infinite;
-  transition:opacity .3s;
-}
-.nomination-card:hover::before{opacity:1}
-.nomination-card:hover::after{opacity:1}
-.nomination-card:hover{
-  border-color:var(--gold-bright);
-  box-shadow:
-    0 25px 70px rgba(212,175,55,.55),
-    0 0 50px rgba(255,215,0,.4),
-    0 0 90px rgba(184,224,255,.2),
-    inset 0 0 40px rgba(212,175,55,.15);
-}
-
-/* SVG иконки номинаций */
-.nom-icon{
-  width:64px;height:64px;
-  margin-bottom:18px;
-  position:relative;z-index:1;
-  filter:drop-shadow(0 0 10px rgba(255,215,0,.6)) drop-shadow(0 0 20px rgba(184,224,255,.2)) drop-shadow(0 2px 4px rgba(0,0,0,.8));
-  transition:transform .4s, filter .4s;
-  animation:iconFloat 3.5s ease-in-out infinite;
-  display:block;
-}
-.nomination-card:hover .nom-icon{
-  transform:scale(1.18) rotate(-6deg);
-  filter:drop-shadow(0 0 20px rgba(255,215,0,.9)) drop-shadow(0 0 40px rgba(184,224,255,.5)) drop-shadow(0 2px 4px rgba(0,0,0,.8));
-}
-@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(3deg)}}
-
-.nomination-card h3{
-  font-family:'Cinzel',serif;
-  font-size:19px;letter-spacing:2px;
-  margin-top:10px;position:relative;z-index:1;
-  color:var(--gold-light);
-  text-shadow:0 2px 6px rgba(0,0,0,.95);
-  transition:all .3s;
-}
-.nomination-card:hover h3{
-  color:var(--gold-bright);
-  text-shadow:0 0 15px rgba(255,215,0,.8), 0 2px 6px rgba(0,0,0,.95);
-}
-
-/* ===== Выбранный номинант на карточке номинации ===== */
-.nomination-card .selected-nominee-mini{
-  display:none;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  position:relative;
-  z-index:2;
-}
-.nomination-card.has-selection .nom-icon,
-.nomination-card.has-selection > i.fa-crown{display:none !important}
-.nomination-card.has-selection .selected-nominee-mini{display:flex}
-.nomination-card.has-selection h3{display:none}
-
-.selected-nominee-avatar{
-  width:84px;height:84px;
-  border-radius:18px;
-  object-fit:cover;
-  border:2px solid var(--gold-bright);
-  box-shadow:0 0 18px rgba(255,215,0,.75), 0 0 30px rgba(184,224,255,.3);
-  background:#0f0803;
-}
-.selected-nominee-name{
-  font-family:'Cinzel',serif;
-  font-size:13px;
-  font-weight:700;
-  color:var(--gold-bright);
-  text-shadow:0 0 10px rgba(255,215,0,.8), 0 2px 4px rgba(0,0,0,.95);
-  text-align:center;
-  line-height:1.3;
-  letter-spacing:.5px;
-  max-width:100%;
-  word-break:break-word;
-}
-.extra-section .selected-nominee-avatar{
-  border-color:#ffb86c;
-  box-shadow:0 0 18px rgba(230,126,34,.75), 0 0 30px rgba(192,57,43,.3);
-}
-.extra-section .selected-nominee-name{color:#ffb86c;text-shadow:0 0 10px rgba(230,126,34,.8), 0 2px 4px rgba(0,0,0,.95)}
-.king-card .selected-nominee-avatar{width:110px;height:110px;border-radius:22px}
-.king-card .selected-nominee-name{font-size:16px}
-
 /* ===== Модалка ===== */
 .modal-overlay{
   position:fixed;inset:0;width:100%;height:100%;
@@ -1011,320 +855,6 @@ header{
 }
 .nominees-list::-webkit-scrollbar-corner{background:transparent;}
 
-.nominee-card{
-  background:linear-gradient(160deg, rgba(42,22,8,.55), rgba(15,8,3,.75));
-  border:1px solid rgba(212,175,55,.35);
-  border-radius:14px;
-  padding:18px 12px;
-  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
-  text-align:center;min-height:210px;
-  transition:all .4s;
-  position:relative;overflow:hidden;
-  animation:cardIn .5s ease both;
-}
-@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
-.nominee-card::after{
-  content:"";
-  position:absolute;top:-50%;left:-50%;width:200%;height:200%;
-  background:radial-gradient(circle, rgba(255,215,0,.25), transparent 40%);
-  opacity:0;transition:opacity .5s;pointer-events:none;
-}
-.nominee-card:hover::after{opacity:1}
-.nominee-card:hover{
-  border-color:var(--gold-bright);
-  transform:translateY(-6px) scale(1.03);
-  box-shadow:
-    0 10px 30px rgba(212,175,55,.5),
-    0 0 40px rgba(184,224,255,.2),
-    inset 0 0 20px rgba(212,175,55,.12);
-}
-
-.nominee-avatar{
-  width:76px;height:76px;
-  border-radius:16px;
-  background:radial-gradient(circle at 30% 30%, var(--gold), var(--gold-dark));
-  display:flex;justify-content:center;align-items:center;
-  color:var(--brown-dark);
-  font-size:26px;
-  margin-bottom:12px;
-  border:2px solid var(--gold-light);
-  box-shadow:0 0 18px rgba(212,175,55,.6), 0 0 30px rgba(184,224,255,.2), inset 0 0 12px rgba(0,0,0,.3);
-  transition:transform .4s,box-shadow .4s;
-  animation:avatarPulse 3s ease-in-out infinite;
-  position:relative;z-index:1;
-  overflow:hidden;
-  flex-shrink:0;
-}
-.nominee-avatar img{width:100%;height:100%;object-fit:cover;border-radius:14px}
-@keyframes avatarPulse{
-  0%,100%{box-shadow:0 0 12px rgba(212,175,55,.4), 0 0 20px rgba(184,224,255,.15), inset 0 0 10px rgba(0,0,0,.3)}
-  50%{box-shadow:0 0 25px rgba(255,215,0,.85), 0 0 50px rgba(184,224,255,.4), inset 0 0 15px rgba(0,0,0,.35)}
-}
-.nominee-card:hover .nominee-avatar{
-  transform:scale(1.12) rotate(-4deg);
-  box-shadow:0 0 30px rgba(255,215,0,1), 0 0 60px rgba(184,224,255,.5), inset 0 0 15px rgba(0,0,0,.3);
-}
-.nominee-card.king-nominee .nominee-avatar{
-  background:radial-gradient(circle at 30% 30%, #fff8dc, var(--gold-bright));
-  color:var(--brown-dark);
-  border-color:var(--gold-bright);
-  box-shadow:0 0 20px rgba(255,215,0,.8), 0 0 40px rgba(184,224,255,.3), inset 0 0 12px rgba(0,0,0,.2);
-  animation:none;
-}
-.nominee-name{
-  font-family:'Cinzel',serif;
-  font-weight:600;font-size:13px;line-height:1.4;
-  margin-bottom:14px;word-break:break-word;
-  flex-grow:1;display:flex;align-items:center;justify-content:center;
-  color:var(--gold-light);
-  position:relative;z-index:1;
-}
-.vote-actions{width:100%;display:flex;flex-direction:column;gap:6px;position:relative;z-index:1}
-.vote-action-btn{
-  background:transparent;
-  border:1px solid var(--gold);
-  color:var(--gold-light);
-  padding:9px 14px;border-radius:20px;cursor:pointer;
-  font-weight:700;font-family:'Cinzel',serif;
-  font-size:10.5px;letter-spacing:1.5px;
-  transition:all .4s;width:100%;
-  position:relative;overflow:hidden;
-}
-.vote-action-btn::before{
-  content:"";
-  position:absolute;top:0;left:-100%;width:100%;height:100%;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.3), transparent);
-  transition:left .5s;
-}
-.vote-action-btn:hover::before{left:100%}
-.vote-action-btn:hover{
-  background:linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold-dark));
-  background-size:200% 100%;
-  color:var(--brown-dark);
-  box-shadow:0 0 25px rgba(255,215,0,.9), 0 0 50px rgba(184,224,255,.3);
-  transform:translateY(-2px);
-  animation:btnShimmer 1.5s linear infinite;
-}
-@keyframes btnShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.vote-action-btn.cancel-btn{
-  border-color:var(--gold-light);
-  color:var(--brown-dark);
-  background:linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
-  background-size:200% 100%;
-  font-size:10.5px;
-  box-shadow:0 0 20px rgba(255,215,0,.65), inset 0 0 12px rgba(0,0,0,.15);
-  animation:btnShimmer 3s linear infinite;
-}
-.vote-action-btn.cancel-btn:hover{
-  background:linear-gradient(90deg, #fff8dc, var(--gold-light), #fff8dc);
-  background-size:200% 100%;
-  box-shadow:0 0 30px rgba(255,255,255,.9);
-  transform:translateY(-2px) scale(1.03);
-}
-.vote-action-btn.cancel-btn i{margin-right:6px;font-size:10px}
-.vote-action-btn:disabled{cursor:not-allowed;opacity:.55}
-.vote-action-btn:disabled:hover{animation:none;transform:none}
-
-.vote-confirm-btn{
-  background:linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold-dark));
-  background-size:200% 100%;
-  border:1px solid #fff8dc;
-  color:var(--brown-dark);
-  padding:9px 12px;border-radius:20px;cursor:pointer;
-  font-weight:800;font-family:'Cinzel',serif;
-  font-size:10.5px;letter-spacing:1.5px;
-  transition:all .3s;width:100%;
-  box-shadow:0 0 25px rgba(255,215,0,.85), 0 0 50px rgba(184,224,255,.3), inset 0 0 12px rgba(255,255,255,.2);
-  animation:confirmPulse 1.4s ease-in-out infinite, btnShimmer 2s linear infinite;
-  text-shadow:0 1px 2px rgba(255,255,255,.3);
-}
-.vote-confirm-btn:hover{
-  transform:translateY(-2px) scale(1.03);
-  box-shadow:0 0 35px rgba(255,215,0,1), 0 0 70px rgba(184,224,255,.5);
-}
-@keyframes confirmPulse{
-  0%,100%{box-shadow:0 0 20px rgba(255,215,0,.6), 0 0 40px rgba(184,224,255,.2), inset 0 0 12px rgba(255,255,255,.15)}
-  50%{box-shadow:0 0 35px rgba(255,215,0,1), 0 0 70px rgba(184,224,255,.5), inset 0 0 15px rgba(255,255,255,.25)}
-}
-.vote-cancel-small{
-  background:transparent;
-  border:1px solid rgba(212,175,55,.5);
-  color:var(--gold-light);
-  padding:7px 12px;border-radius:20px;cursor:pointer;
-  font-weight:700;font-family:'Cinzel',serif;
-  font-size:10px;letter-spacing:1.5px;
-  transition:all .3s;width:100%;
-}
-.vote-cancel-small:hover{
-  background:rgba(212,175,55,.15);
-  border-color:var(--gold-bright);
-  transform:translateY(-1px);
-}
-.nominee-card.king-nominee .vote-action-btn{border-color:var(--gold-bright);color:var(--gold-bright)}
-.nominee-card.king-nominee .vote-action-btn:hover{
-  background:linear-gradient(90deg, var(--gold-bright), #fff8dc, var(--gold-bright));
-  background-size:200% 100%;
-  color:var(--brown-dark);
-  box-shadow:0 0 25px rgba(255,215,0,.95);
-}
-.nominee-card.locked{opacity:.3;filter:grayscale(1) brightness(.65);pointer-events:none;transform:scale(.96)}
-.nominee-card.chosen{
-  opacity:1;filter:none;
-  border-color:var(--gold-bright);
-  background:linear-gradient(160deg, rgba(255,215,0,.2), rgba(139,105,20,.15));
-  box-shadow:
-    0 0 40px rgba(255,215,0,.6),
-    0 0 80px rgba(184,224,255,.3),
-    0 0 60px rgba(212,175,55,.4),
-    inset 0 0 25px rgba(255,215,0,.15);
-  animation:chosenPulse 2s ease-in-out infinite;
-}
-@keyframes chosenPulse{
-  0%,100%{box-shadow:0 0 25px rgba(255,215,0,.5), 0 0 50px rgba(184,224,255,.2), 0 0 40px rgba(212,175,55,.4), inset 0 0 20px rgba(255,215,0,.1)}
-  50%{box-shadow:0 0 50px rgba(255,215,0,.9), 0 0 100px rgba(184,224,255,.5), 0 0 80px rgba(212,175,55,.7), inset 0 0 30px rgba(255,215,0,.2)}
-}
-.nominee-card.chosen .nominee-avatar{
-  border-color:var(--gold-bright);
-  background:radial-gradient(circle at 30% 30%, #fff8dc, var(--gold-bright));
-  color:var(--brown-dark);
-  box-shadow:0 0 25px rgba(255,215,0,.95);
-}
-.nominee-card.king-nominee.chosen{
-  border-color:var(--gold-bright);
-  background:linear-gradient(160deg, rgba(255,215,0,.25), rgba(139,105,20,.15));
-  box-shadow:0 0 40px rgba(255,215,0,.7), 0 0 100px rgba(184,224,255,.4), 0 0 70px rgba(255,215,0,.4), inset 0 0 25px rgba(255,215,0,.15);
-}
-.nominee-card.king-nominee.chosen .nominee-avatar{
-  border-color:var(--gold-bright);
-  background:radial-gradient(circle at 30% 30%, #fff8dc, var(--gold-bright));
-  color:var(--brown-dark);
-  box-shadow:0 0 30px rgba(255,215,0,.95);
-}
-
-.game-card .nominee-avatar.game-banner{
-  width:100%;height:auto;
-  aspect-ratio:16/9;
-  border-radius:12px;
-  margin-bottom:12px;
-  background:#000;
-  overflow:hidden;
-  border:2px solid rgba(212,175,55,.5);
-  box-shadow:0 4px 15px rgba(0,0,0,.6), 0 0 12px rgba(212,175,55,.3);
-  padding:0;
-  display:block;
-  animation:none;
-}
-.game-card .nominee-avatar.game-banner img{
-  width:100%;height:100%;object-fit:cover;display:block;border-radius:0;
-}
-.game-card .nominee-name{font-size:14px;margin-bottom:10px}
-.game-card{padding:12px}
-.game-card .vote-actions{margin-top:4px}
-
-/* ===== НОВАЯ ПАНЕЛЬ НАВИГАЦИИ В МОДАЛКЕ ===== */
-.modal-nav{
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  gap:10px;
-  margin-top:18px;
-  padding-top:14px;
-  border-top:1px solid rgba(212,175,55,.25);
-  flex-shrink:0;
-  flex-wrap:wrap;
-}
-.modal-nav-btn{
-  display:inline-flex;
-  align-items:center;
-  gap:7px;
-  padding:9px 16px;
-  border-radius:22px;
-  cursor:pointer;
-  font-family:'Cinzel',serif;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1.3px;
-  white-space:nowrap;
-  transition:all .3s ease;
-  text-transform:uppercase;
-  line-height:1;
-}
-.modal-nav-btn.prev-btn{
-  background:transparent;
-  border:1px solid rgba(212,175,55,.5);
-  color:var(--gold-light);
-}
-.modal-nav-btn.prev-btn:hover{
-  background:rgba(212,175,55,.15);
-  border-color:var(--gold-bright);
-  color:var(--gold-bright);
-  transform:translateY(-1px);
-  box-shadow:0 0 15px rgba(255,215,0,.4);
-}
-.modal-nav-btn.next-btn{
-  background:linear-gradient(90deg, var(--gold-bright), #fff8dc, var(--gold-bright));
-  background-size:200% 100%;
-  border:1px solid #fff8dc;
-  color:var(--brown-dark);
-  box-shadow:0 0 20px rgba(255,215,0,.7), inset 0 0 10px rgba(255,255,255,.25);
-  animation:btnShimmer 2.6s linear infinite, nextNavPulse 2s ease-in-out infinite;
-  text-shadow:0 1px 2px rgba(255,255,255,.35);
-}
-.modal-nav-btn.next-btn:hover{
-  transform:translateY(-2px) scale(1.04);
-  box-shadow:0 0 30px rgba(255,215,0,1), 0 0 60px rgba(184,224,255,.5);
-  background:linear-gradient(90deg, #fff8dc, var(--gold-light), #fff8dc);
-  background-size:200% 100%;
-}
-@keyframes nextNavPulse{
-  0%,100%{box-shadow:0 0 16px rgba(255,215,0,.6), inset 0 0 10px rgba(255,255,255,.2)}
-  50%{box-shadow:0 0 28px rgba(255,215,0,1), 0 0 50px rgba(184,224,255,.4), inset 0 0 14px rgba(255,255,255,.3)}
-}
-.modal-nav-btn:disabled{cursor:not-allowed;opacity:.35;pointer-events:none;}
-.modal-nav-btn.finish-btn{
-  background:linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
-  background-size:200% 100%;
-  border:1px solid var(--gold-bright);
-  color:var(--gold-light);
-  box-shadow:0 0 20px rgba(212,175,55,.6), inset 0 0 10px rgba(255,215,0,.15);
-  animation:btnShimmer 3s linear infinite;
-}
-.modal-nav-btn.finish-btn:hover{
-  background:linear-gradient(90deg, var(--gold), var(--gold-bright), var(--gold));
-  background-size:200% 100%;
-  color:var(--brown-dark);
-  box-shadow:0 0 30px rgba(255,215,0,1), 0 0 60px rgba(184,224,255,.4);
-}
-.modal-nav-info{
-  margin-right:auto;
-  font-family:'Cinzel',serif;
-  font-size:10px;
-  letter-spacing:1.5px;
-  color:var(--gold-dark);
-  text-transform:uppercase;
-  opacity:.85;
-  padding-left:4px;
-}
-.modal-nav-info b{color:var(--gold-bright);font-weight:800}
-
-/* ===== Анимация перехода номинаций ===== */
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(60px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-60px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-.nominees-list.slide-from-right .nominee-card,
-.modal-title.slide-from-right {
-  animation: slideInRight .45s cubic-bezier(.22, .68, 0, 1.1) both;
-}
-.nominees-list.slide-from-left .nominee-card,
-.modal-title.slide-from-left {
-  animation: slideInLeft .45s cubic-bezier(.22, .68, 0, 1.1) both;
-}
-
 /* ===== Модалка выхода ===== */
 .logout-confirm .modal-content{max-width:440px;text-align:center}
 .logout-confirm-icon{
@@ -1333,6 +863,7 @@ header{
   text-shadow:0 0 20px rgba(255,215,0,.8), 0 0 40px rgba(184,224,255,.4);
   animation:iconFloat 3s ease-in-out infinite;
 }
+@keyframes iconFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(3deg)}}
 .logout-confirm-text{
   font-size:18px;color:var(--gold-light);
   margin-bottom:8px;
@@ -1372,7 +903,7 @@ header{
   transform:translateY(-1px);
 }
 
-/* ===== Тосты (уведомления) ===== */
+/* ===== Тосты ===== */
 .toast{
   position:fixed;bottom:30px;right:30px;
   padding:16px 26px;border-radius:14px;
@@ -1406,227 +937,6 @@ header{
   box-shadow:0 0 30px rgba(212,175,55,.8);
 }
 
-.zv-club-confirm .modal-content{max-width:460px;text-align:center}
-.zv-club-confirm-icon{
-  font-size:54px;
-  color:var(--gold-bright);
-  margin-bottom:14px;
-  text-shadow:0 0 20px rgba(255,215,0,.9), 0 0 40px rgba(184,224,255,.5);
-  animation:iconFloat 2.5s ease-in-out infinite;
-}
-.zv-club-confirm-text{
-  font-size:17px;
-  color:var(--gold-light);
-  margin-bottom:8px;
-  font-family:'Cinzel',serif;
-  letter-spacing:1.5px;line-height:1.5;
-}
-.zv-club-confirm-text b{
-  color:var(--gold-bright);
-  text-shadow:0 0 10px rgba(255,215,0,.9), 0 0 20px rgba(184,224,255,.5);
-  font-family:'Cinzel Decorative','Uncial Antiqua',serif;
-  letter-spacing:2px;
-}
-.zv-club-confirm-actions{
-  display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;
-}
-.zv-club-confirm-actions button{
-  padding:12px 24px;border-radius:22px;cursor:pointer;
-  font-family:'Cinzel',serif;
-  font-size:12px;font-weight:800;letter-spacing:1.5px;
-  transition:all .4s;
-}
-.zv-club-confirm-actions .btn-go{
-  background:linear-gradient(135deg, var(--gold-dark), var(--gold-bright));
-  border:1px solid #fff8dc;
-  color:var(--brown-dark);
-  box-shadow:0 0 25px rgba(255,215,0,.7);
-}
-.zv-club-confirm-actions .btn-go:hover{
-  transform:translateY(-2px) scale(1.03);
-  box-shadow:0 0 35px rgba(255,215,0,1), 0 0 70px rgba(184,224,255,.5);
-}
-.zv-club-confirm-actions .btn-back{
-  background:transparent;
-  border:1px solid rgba(212,175,55,.5);
-  color:var(--gold-light);
-}
-.zv-club-confirm-actions .btn-back:hover{
-  background:rgba(212,175,55,.15);
-  border-color:var(--gold-bright);
-  transform:translateY(-1px);
-}
-
-/* ===== EXTRA-НОМИНАЦИИ ===== */
-.extra-section{
-  margin-top:20px;
-  padding:50px 30px 30px;
-  border-radius:28px;
-  position:relative;
-  background:
-    radial-gradient(ellipse at 30% 20%, rgba(139,0,0,.35), transparent 60%),
-    radial-gradient(ellipse at 70% 80%, rgba(90,20,10,.45), transparent 65%),
-    linear-gradient(160deg, rgba(42,10,8,.9) 0%, rgba(25,6,4,.95) 50%, rgba(60,20,12,.85) 100%);
-  border:2px solid rgba(180,60,40,.5);
-  box-shadow:
-    0 0 50px rgba(139,0,0,.35),
-    0 0 100px rgba(90,20,10,.25),
-    inset 0 0 60px rgba(120,30,20,.15);
-  transition:all .5s ease;
-}
-.extra-section:hover{
-  border-color:#c0392b;
-  box-shadow:
-    0 0 70px rgba(192,57,43,.6),
-    0 0 140px rgba(139,0,0,.4),
-    inset 0 0 80px rgba(139,0,0,.2);
-}
-.extra-section .section-title{
-  color:#f4c9a0;
-  text-shadow:0 2px 6px rgba(0,0,0,.95), 0 0 20px rgba(192,57,43,.7), 0 0 40px rgba(139,0,0,.4);
-}
-.extra-section .section-title::before{
-  content:"⚔ ✦ ⚔";
-  color:#e67e22;
-  text-shadow:0 0 14px rgba(230,126,34,1), 0 0 28px rgba(192,57,43,.7);
-}
-.extra-section .section-title::after{
-  background:linear-gradient(90deg, transparent, #c0392b, #e67e22, #8b0000, transparent);
-  box-shadow:0 0 15px #c0392b, 0 0 30px #e67e22;
-}
-.extra-section .nominations-grid{margin-bottom:20px}
-.extra-section .nomination-card{
-  background:linear-gradient(160deg, rgba(60,15,10,.85) 0%, rgba(25,6,4,.95) 100%);
-  border:2px solid rgba(139,0,0,.6);
-  box-shadow:inset 0 0 30px rgba(0,0,0,.6);
-}
-.extra-section .nomination-card::before{
-  background:radial-gradient(circle at 50% 30%, rgba(230,126,34,.3), transparent 65%);
-}
-.extra-section .nomination-card::after{color:#e67e22;text-shadow:0 0 8px #e67e22;}
-.extra-section .nomination-card:hover{
-  border-color:#e67e22;
-  box-shadow:
-    0 25px 70px rgba(139,0,0,.6),
-    0 0 50px rgba(230,126,34,.5),
-    0 0 90px rgba(192,57,43,.3),
-    inset 0 0 40px rgba(139,0,0,.25);
-}
-.extra-section .nomination-card h3{color:#f4c9a0;}
-.extra-section .nomination-card:hover h3{
-  color:#ffb86c;
-  text-shadow:0 0 15px rgba(230,126,34,.8), 0 2px 6px rgba(0,0,0,.95);
-}
-.extra-section .nom-icon{
-  filter:drop-shadow(0 0 10px rgba(230,126,34,.7)) drop-shadow(0 0 20px rgba(192,57,43,.4)) drop-shadow(0 2px 4px rgba(0,0,0,.8));
-}
-.extra-section .nomination-card:hover .nom-icon{
-  filter:drop-shadow(0 0 20px rgba(230,126,34,1)) drop-shadow(0 0 40px rgba(192,57,43,.6)) drop-shadow(0 2px 4px rgba(0,0,0,.8));
-}
-.extra-section .nom-icon path,
-.extra-section .nom-icon rect,
-.extra-section .nom-icon circle,
-.extra-section .nom-icon line,
-.extra-section .nom-icon polygon{stroke:#e67e22;}
-.extra-section .nom-icon [fill="#d4af37"]{fill:#e67e22}
-.extra-section .nom-icon [fill="#ffd700"]{fill:#ffb86c}
-
-.modal-overlay.extra-theme .modal-content{
-  background:linear-gradient(160deg, rgba(60,15,10,.98), rgba(15,3,2,.98));
-  border-color:#c0392b;
-  box-shadow:
-    0 0 70px rgba(192,57,43,.5),
-    0 0 120px rgba(139,0,0,.4),
-    0 0 160px rgba(230,126,34,.2);
-}
-.modal-overlay.extra-theme .modal-content::before{
-  background:linear-gradient(135deg, rgba(230,126,34,.5), transparent 35%, transparent 65%, rgba(192,57,43,.5));
-}
-.modal-overlay.extra-theme .modal-title{
-  color:#ffb86c;
-  text-shadow:0 0 15px rgba(230,126,34,.8), 0 0 30px rgba(192,57,43,.5), 0 2px 4px rgba(0,0,0,.9);
-}
-.modal-overlay.extra-theme .modal-subtitle{color:#b06a4a}
-.modal-overlay.extra-theme .modal-subtitle b{color:#ffb86c}
-.modal-overlay.extra-theme .modal-description{color:#f4c9a0}
-.modal-overlay.extra-theme .close-modal{color:#c0392b}
-.modal-overlay.extra-theme .close-modal:hover{
-  color:#ffb86c;
-  text-shadow:0 0 15px rgba(230,126,34,.9), 0 0 30px rgba(192,57,43,.6);
-}
-.modal-overlay.extra-theme .nominee-card{
-  background:linear-gradient(160deg, rgba(60,15,10,.6), rgba(15,3,2,.8));
-  border-color:rgba(192,57,43,.4);
-}
-.modal-overlay.extra-theme .nominee-card:hover{
-  border-color:#e67e22;
-  box-shadow:
-    0 10px 30px rgba(192,57,43,.5),
-    0 0 40px rgba(230,126,34,.3),
-    inset 0 0 20px rgba(139,0,0,.2);
-}
-.modal-overlay.extra-theme .nominee-card.chosen{
-  border-color:#e67e22;
-  background:linear-gradient(160deg, rgba(230,126,34,.2), rgba(139,0,0,.2));
-  box-shadow:
-    0 0 40px rgba(230,126,34,.6),
-    0 0 80px rgba(192,57,43,.4),
-    inset 0 0 25px rgba(230,126,34,.2);
-}
-.modal-overlay.extra-theme .nominee-avatar{
-  background:radial-gradient(circle at 30% 30%, #e67e22, #8b0000);
-  border-color:#ffb86c;
-  box-shadow:0 0 18px rgba(230,126,34,.7), 0 0 30px rgba(192,57,43,.3);
-}
-.modal-overlay.extra-theme .nominee-name{color:#f4c9a0}
-.modal-overlay.extra-theme .vote-action-btn{border-color:#c0392b;color:#f4c9a0;}
-.modal-overlay.extra-theme .vote-action-btn:hover{
-  background:linear-gradient(90deg, #8b0000, #e67e22, #8b0000);
-  color:#1a0e04;
-  box-shadow:0 0 25px rgba(230,126,34,.9), 0 0 50px rgba(192,57,43,.4);
-}
-.modal-overlay.extra-theme .vote-action-btn.cancel-btn{
-  background:linear-gradient(90deg, #c0392b, #e67e22, #c0392b);
-  border-color:#ffb86c;
-  color:#1a0e04;
-}
-.modal-overlay.extra-theme .vote-confirm-btn{
-  background:linear-gradient(90deg, #8b0000, #e67e22, #8b0000);
-  background-size:200% 100%;
-  border-color:#ffb86c;
-  color:#1a0e04;
-  box-shadow:0 0 25px rgba(230,126,34,.85), inset 0 0 12px rgba(255,255,255,.2);
-}
-.modal-overlay.extra-theme .vote-cancel-small{
-  border-color:rgba(192,57,43,.5);color:#f4c9a0;
-}
-.modal-overlay.extra-theme .vote-cancel-small:hover{
-  background:rgba(192,57,43,.15);border-color:#e67e22;
-}
-.modal-overlay.extra-theme .modal-nav{border-top-color:rgba(192,57,43,.35)}
-.modal-overlay.extra-theme .modal-nav-info{color:#b06a4a}
-.modal-overlay.extra-theme .modal-nav-info b{color:#ffb86c}
-.modal-overlay.extra-theme .modal-nav-btn.prev-btn{
-  border-color:rgba(192,57,43,.5);color:#f4c9a0;
-}
-.modal-overlay.extra-theme .modal-nav-btn.prev-btn:hover{
-  background:rgba(192,57,43,.2);border-color:#e67e22;color:#ffb86c;
-  box-shadow:0 0 15px rgba(230,126,34,.4);
-}
-.modal-overlay.extra-theme .modal-nav-btn.next-btn,
-.modal-overlay.extra-theme .modal-nav-btn.finish-btn{
-  background:linear-gradient(90deg, #c0392b, #e67e22, #c0392b);
-  background-size:200% 100%;
-  border-color:#ffb86c;
-  color:#1a0e04;
-  box-shadow:0 0 20px rgba(230,126,34,.7), inset 0 0 10px rgba(255,255,255,.2);
-}
-.modal-overlay.extra-theme .nominees-list::-webkit-scrollbar-thumb{
-  background:linear-gradient(180deg, #e67e22, #c0392b, #8b0000);
-  border-color:#ffb86c;
-  box-shadow:0 0 8px rgba(230,126,34,.6);
-}
-
 @media (max-width:900px){
   body::after{font-size:50px;letter-spacing:30px;word-spacing:40px}
   header{padding:14px 16px;gap:8px}
@@ -1645,7 +955,14 @@ header{
   .mascot-btn{left:12px;bottom:12px;width:38px;height:38px;font-size:11px}
   .hero-title-wrap{gap:10px}
   .hero-feather{font-size:26px}
-  .extra-section{padding:35px 15px 20px}
+  .voting-closed-banner{padding:30px 30px}
+  .voting-closed-banner::before,.voting-closed-banner::after{font-size:20px}
+  .voting-closed-banner::before{left:10px}
+  .voting-closed-banner::after{right:10px}
+  .results-announcement{padding:22px 28px}
+  .results-announcement::before,.results-announcement::after{font-size:16px}
+  .results-announcement::before{left:8px}
+  .results-announcement::after{right:8px}
 }
 @media (max-width:700px){
   .vote-dates{font-size:12px;letter-spacing:2px;padding:10px 18px;margin-bottom:22px}
@@ -1655,24 +972,6 @@ header{
   .container{padding:60px 15px}
   .section-title{font-size:24px;letter-spacing:3px}
   .section-title::after{width:80px}
-  .nominations-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .nomination-card{padding:12px;border-radius:14px}
-  .nom-icon{width:44px;height:44px;margin-bottom:12px}
-  .nomination-card h3{font-size:13px}
-  .king-card{padding:40px 20px 25px;max-width:320px}
-  .king-card>i{font-size:60px}
-  .king-card h3{font-size:24px;letter-spacing:4px}
-  .king-card .crown-rings{width:140px;height:140px}
-  .modal-content{padding:24px 16px;border-radius:16px}
-  .nominees-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .nominee-card{min-height:180px;padding:14px 8px}
-  .nominee-avatar{width:60px;height:60px;font-size:20px;border-radius:14px}
-  .nominee-avatar img{border-radius:12px}
-  .nominee-name{font-size:11px}
-  .vote-action-btn{font-size:9.5px;padding:7px 8px;letter-spacing:.5px}
-  .vote-action-btn.cancel-btn{font-size:9px}
-  .vote-confirm-btn{font-size:9px;padding:8px 10px}
-  .vote-cancel-small{font-size:8.5px;padding:6px 10px}
   .toast{left:16px;right:16px;bottom:16px;text-align:center;max-width:none}
   .countdown-wrap{padding:16px 14px;gap:10px;border-radius:16px}
   .countdown-wrap::before,.countdown-wrap::after{font-size:16px}
@@ -1684,46 +983,29 @@ header{
   .cd-cap{letter-spacing:1.2px;font-size:8px}
   .cd-sep{font-size:20px;margin-bottom:16px}
   .hero-decoration{font-size:20px;letter-spacing:12px}
-  .modal-nav{gap:8px;padding-top:12px;margin-top:14px;}
-  .modal-nav-info{width:100%;text-align:center;margin:0 0 4px 0;font-size:9px;letter-spacing:1px;}
-  .modal-nav-btn{padding:8px 13px;font-size:10px;letter-spacing:1px;flex:1;justify-content:center;min-width:0;}
-  .modal-nav-btn:disabled{flex:0 0 auto;padding:8px 10px;}
-  .extra-section{padding:30px 12px 15px;border-radius:20px}
-  .selected-nominee-avatar{width:64px;height:64px;border-radius:14px}
-  .selected-nominee-name{font-size:11px}
-  .king-card .selected-nominee-avatar{width:84px;height:84px}
-  .king-card .selected-nominee-name{font-size:13px}
+  .voting-closed-banner{padding:24px 20px;border-radius:18px}
+  .voting-closed-banner::before,.voting-closed-banner::after{font-size:14px}
+  .voting-closed-banner::before{left:6px}
+  .voting-closed-banner::after{right:6px}
+  .voting-closed-text{letter-spacing:3px;font-size:clamp(20px,7vw,32px)}
+  .results-announcement{padding:18px 22px;border-radius:16px}
+  .results-announcement::before,.results-announcement::after{font-size:12px}
+  .results-announcement::before{left:4px}
+  .results-announcement::after{right:4px}
+  .results-date{letter-spacing:2px;font-size:clamp(18px,5.5vw,28px)}
+  .modal-content{padding:24px 16px;border-radius:16px}
 }
 @media (max-width:400px){
-  .modal-nav-btn{font-size:9px;padding:7px 10px;letter-spacing:.5px;}
-  .modal-nav-btn i{font-size:9px}
-  .selected-nominee-avatar{width:56px;height:56px}
+  .voting-closed-text{letter-spacing:2px;font-size:clamp(16px,6.5vw,24px)}
 }
-/* Возврат исходного золотого оформления; функции и структура карточек сохранены. */
-.nominee-avatar.image-unavailable{display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#713b10,#210b07);color:#f4e4a6;border:2px solid var(--gold-bright);box-shadow:0 0 18px rgba(212,175,55,.35)}
-.nominee-avatar.image-unavailable::after{content:'✦';position:absolute;inset:0;display:grid;place-items:center;color:#f4e4a6;font:30px Georgia,serif;pointer-events:none}
-.nominee-avatar.image-unavailable img{display:none!important}
-button{min-height:44px}
-@media(max-width:900px){header{padding:14px 16px;gap:8px}.logo{font-size:18px}.header-actions{gap:8px}.mascot-btn{display:none}}
-@media(max-width:700px){
+@media (max-width:900px){header{padding:14px 16px;gap:8px}.logo{font-size:18px}.header-actions{gap:8px}.mascot-btn{display:none}}
+@media (max-width:700px){
   header{padding:12px 14px;flex-wrap:wrap}
   .logo-wrap{width:100%;justify-content:center}
   .header-actions{width:100%;justify-content:space-between}
   .hero{padding-top:150px;min-height:850px}
   .hero-title-wrap{gap:6px}.hero h1{font-size:clamp(38px,11vw,58px);letter-spacing:1px}
   .hero p{font-size:16px}
-  .nominations-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .nomination-card{min-height:190px;padding:16px 10px}
-  .nomination-card h3{font-size:14px}
-  .modal-overlay{padding:8px;align-items:center}
-  .modal-content{width:100%;max-height:calc(100dvh - 16px);padding:42px 12px 14px;overflow-y:auto}
-  .nominees-list{max-height:min(54dvh,520px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow-y:auto;overscroll-behavior:contain}
-  .nominee-card{min-height:210px;padding:12px 8px}
-  .nominee-name,.game-card .nominee-name{font-size:13px}
-  .nominee-avatar{width:64px;height:64px}
-  .extra-section{padding:35px 12px 20px;border-radius:20px}
-  .selected-nominee-avatar{width:64px;height:64px}
-  .modal-nav{position:sticky;bottom:-14px;background:rgba(15,8,3,.98);padding:10px 0 0;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
@@ -1765,7 +1047,6 @@ button{min-height:44px}
   </div>
 </header>
 
-
 <section class="hero">
   <div class="hero-decoration">❈ ✦ ❈</div>
   <div class="hero-title-wrap">
@@ -1774,8 +1055,21 @@ button{min-height:44px}
     <i class="fa-solid fa-feather hero-feather right"></i>
   </div>
   <div class="hero-subtitle"></div>
+
+  <!-- Голосование закрыто -->
+  <div class="voting-closed-banner">
+    <div class="voting-closed-text">ГОЛОСОВАНИЕ ЗАКРЫТО!!!</div>
+  </div>
+
+  <!-- Итоги -->
+  <div class="results-announcement">
+    <div class="results-label">ИТОГИ БУДУТ ПОДВЕДЕНЫ</div>
+    <div class="results-date">31 ДЕКАБРЯ 2026</div>
+    <div class="results-sub">в 23:59 по московскому времени</div>
+  </div>
+
   <div class="countdown-wrap" id="countdown-wrap">
-    <div class="countdown-label">ДО КОНЦА ГОЛОСОВАНИЯ ОСТАЛОСЬ</div>
+    <div class="countdown-label">ДО ПОДВЕДЕНИЯ ИТОГОВ ОСТАЛОСЬ</div>
     <div class="countdown" id="countdown">
       <div class="cd-block"><div class="cd-num" id="cd-days">00</div><div class="cd-cap">ДНЕЙ</div></div>
       <div class="cd-sep">:</div>
@@ -1786,79 +1080,9 @@ button{min-height:44px}
       <div class="cd-block"><div class="cd-num" id="cd-seconds">00</div><div class="cd-cap">СЕКУНД</div></div>
     </div>
   </div>
-  <div class="vote-dates">⚔ ОТ 24.09.26 ДО 31.12.26 ⚔</div>
-  <p>Голосование за лучших участников сообщества. Выбери своих фаворитов в каждой номинации, достойных золотого пера.</p>
-  <button class="vote-main-btn" type="button" onclick="scrollToNominations()">
-    <i class="fa-solid fa-feather"></i> НАЧАТЬ ГОЛОСОВАНИЕ
-  </button>
+  <div class="vote-dates">⚔ 24.09.26 — 31.12.26 ⚔</div>
+  <p>Голосование завершено. Спасибо всем за участие! Итоги будут опубликованы после подведения результатов.</p>
 </section>
-
-
-  <!-- ===== EXTRA-НОМИНАЦИИ ===== -->
-  <div class="extra-section">
-    <h2 class="section-title">EXTRA-НОМИНАЦИИ</h2>
-    <div class="nominations-grid">
-      <div class="nomination-card" id="card-AFKгода" onclick="openNomination('AFK года')">
-        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="22" fill="none" stroke="#e67e22" stroke-width="2.5"/>
-          <path d="M32 18v14l9 9" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M10 10l6 6M54 10l-6 6" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-        <h3>AFK года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
-      </div>
-      <div class="nomination-card" id="card-Ботгода" onclick="openNomination('Бот года')">
-        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect x="14" y="20" width="36" height="30" rx="6" fill="none" stroke="#e67e22" stroke-width="2.5"/>
-          <circle cx="24" cy="33" r="3" fill="#e67e22"/><circle cx="40" cy="33" r="3" fill="#e67e22"/>
-          <path d="M24 42h16" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
-          <path d="M32 20v-8M32 12h-4M32 12h4" stroke="#e67e22" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="32" cy="10" r="2" fill="#e67e22"/>
-        </svg>
-        <h3>Бот года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
-      </div>
-      <div class="nomination-card" id="card-Роблоксрежимгода" onclick="openNomination('Роблокс-режим года')">
-        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="14" width="48" height="34" rx="4" fill="none" stroke="#e67e22" stroke-width="2.5"/>
-          <rect x="18" y="24" width="10" height="10" rx="1" fill="#e67e22" opacity=".7"/>
-          <rect x="36" y="24" width="10" height="10" rx="1" fill="#e67e22" opacity=".4"/>
-          <path d="M28 54h8M32 48v6" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <h3>Роблокс-режим года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
-      </div>
-      <div class="nomination-card" id="card-Тиктокергода" onclick="openNomination('Тик токер года')">
-        <svg class="nom-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="22" fill="none" stroke="#e67e22" stroke-width="2.5"/>
-          <path d="M32 14v26c0 4-3 7-7 7s-7-3-7-7 3-7 7-7" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M32 14c2 6 6 8 10 8" fill="none" stroke="#e67e22" stroke-width="2.5" stroke-linecap="round"/>
-        </svg>
-        <h3>Тик токер года</h3>
-        <div class="selected-nominee-mini"><img class="selected-nominee-avatar" alt="" hidden><div class="selected-nominee-name"></div></div>
-      </div>
-    </div>
-  </div>
-</main>
-
-<div class="modal-overlay" id="nomination-modal" onclick="handleModalBg(event,'nomination-modal')">
-  <div class="modal-content">
-    <span class="close-modal" onclick="closeModal('nomination-modal')">×</span>
-    <h2 class="modal-title" id="modal-category-title">Номинация</h2>
-    <p class="modal-subtitle" id="modal-category-subtitle">Выберите одного номинанта.</p>
-    <p class="modal-description" id="modal-category-description"></p>
-    <div class="nominees-list" id="nominees-container"></div>
-    <div class="modal-nav" id="modal-nav">
-      <div class="modal-nav-info" id="modal-nav-info">Номинация <b>1</b> из <b>13</b></div>
-      <button class="modal-nav-btn prev-btn" id="modal-prev-btn" type="button" onclick="navigateNomination(-1)">
-        <i class="fa-solid fa-arrow-left"></i> НАЗАД
-      </button>
-      <button class="modal-nav-btn next-btn" id="modal-next-btn" type="button" onclick="navigateNomination(1)">
-        ДАЛЕЕ <i class="fa-solid fa-arrow-right"></i>
-      </button>
-    </div>
-  </div>
-</div>
 
 <div class="modal-overlay logout-confirm" id="logout-modal" onclick="handleModalBg(event,'logout-modal')">
   <div class="modal-content">
@@ -1871,7 +1095,6 @@ button{min-height:44px}
     </div>
   </div>
 </div>
-
 
 <div class="toast" id="toast"></div>
 
@@ -1990,7 +1213,6 @@ function getSessionId(){
 }
 const SESSION_ID = getSessionId();
 
-// Ответ через iframe: без CORS-зависимости от перенаправления Google.
 let googleCredential = '';
 function callAPI(action, params = {}){
   return new Promise(resolve => {
@@ -2003,13 +1225,12 @@ function callAPI(action, params = {}){
     function finish(result){clearTimeout(timer);window.removeEventListener('message',receive);form.remove();frame.remove();resolve(result);}
     function receive(event){
       let host;try{host=new URL(event.origin).hostname;}catch{return;}
-      // HtmlService исполняется во вложенном Google iframe, не в самом frame.
       if(!(host==='script.google.com'||host.endsWith('.googleusercontent.com')))return;
       const data=event.data;
       if(data && data.source==='zv-awards' && data.requestId===requestId)finish(data.result);
     }
     window.addEventListener('message',receive);
-    timer=setTimeout(()=>finish({ok:false,error:'Сервер не подтвердил ответ. Выбор мог сохраниться. Повторите вход или запрос. Проверьте новую версию Apps Script и доступ «Все».',uncertain:true}),30000);
+    timer=setTimeout(()=>finish({ok:false,error:'Сервер не подтвердил ответ.',uncertain:true}),30000);
     document.body.append(frame,form);form.submit();
   });
 }
@@ -2057,438 +1278,16 @@ const SoundFX = (()=>{
 /* ===== Данные ===== */
 let currentUser = null;
 let userVotes = {};
-let currentNomination = null;
 
-const nomineesDatabase = {
-  "ZV KING": [
-    { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" },
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
-    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
-    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" },
-    { name: "Neverst (Назар)", avatar: "https://i.ibb.co/S48rRQvd/2026-10-05-171354.png" }
-  ],
-  "Фейл года": [
-    { name: "Кража более 10.000 обезьян у Neverst (Назара)", avatar: "https://i.ibb.co/S48rRQvd/2026-10-05-171354.png" },
-    { name: "Абьюз обезьян (Накрутка обезьян до бесконечности) - MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" },
-    { name: "𝕯𝖆𝖗𝖐 𝕬𝖓𝖌𝖊𝖑 (Сагит) Скачал запрет с вирусом", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" }
-  ],
-  "Роблоксер года": [
-    { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" },
-    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
-    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" },
-    { name: "Neverst (Назар)", avatar: "https://i.ibb.co/S48rRQvd/2026-10-05-171354.png" },
-    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
-    { name: "Maktraxer (Артём старший)", avatar: "https://i.ibb.co/Gvc0KhBY/2026-10-05-171405.png" },
-    { name: "Charkagryz (Егор)", avatar: "https://i.ibb.co/yBY1KdJX/2026-10-05-171454.png" },
-    { name: "Пирожок (Степан)", avatar: "https://i.ibb.co/Zzp13zWY/2026-10-05-173207.png" }
-  ],
-  "Харизма года": [
-    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
-    { name: "Maktraxer (Артём старший)", avatar: "https://i.ibb.co/Gvc0KhBY/2026-10-05-171405.png" },
-    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" },
-    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" }
-  ],
-  "Майнкрафтер года": [
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
-    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
-    { name: "Charkagryz (Егор)", avatar: "https://i.ibb.co/yBY1KdJX/2026-10-05-171454.png" },
-    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" },
-    { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" }
-  ],
-  "КСер года": [
-    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
-    { name: "Тiмур (Тимур)", avatar: "https://i.ibb.co/JFgTmQ8b/2026-10-05-171422.png" },
-    { name: "FrozEn (Арсений)", avatar: "https://i.ibb.co/tpkhwdCP/images.png" },
-    { name: "Charkagryz (Егор)", avatar: "https://i.ibb.co/yBY1KdJX/2026-10-05-171454.png" }
-  ],
-  "Мультигеймер года": [
-    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
-    { name: "Тiмур (Тимур)", avatar: "https://i.ibb.co/JFgTmQ8b/2026-10-05-171422.png" },
-    { name: "Maktraxer (Артём старший)", avatar: "https://i.ibb.co/Gvc0KhBY/2026-10-05-171405.png" }
-  ],
-  "Игра года": [
-    { name: "R.E.P.O", avatar: "https://i.ibb.co/BbnZsM8/2026-10-05-173736.png", isGame: true },
-    { name: "Minecraft", avatar: "https://i.ibb.co/jPGyh167/a28a81253e919298beab2295e39a56b7a5140ef15abdb56135655e5c221b2a3a.avif", isGame: true },
-    { name: "ROBLOX", avatar: "https://i.ibb.co/VpNW8jp6/images.jpg", isGame: true },
-    { name: "Meccha Chameleon", avatar: "https://i.ibb.co/jvs4cNv0/2026-10-05-173900.png", isGame: true },
-    { name: "Counter Strike 2", avatar: "https://i.ibb.co/Q3pwKhXk/2026-10-05-173923.png", isGame: true },
-    { name: "SiGame", avatar: "https://i.ibb.co/8nBwS5z4/2026-10-05-173937.png", isGame: true },
-    { name: "Dub Together", avatar: "https://i.ibb.co/zWSvZkZg/2026-11-28-175831.png", isGame: true }
-  ],
-  "Актив года": [
-    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
-    { name: "Maks (Максим)", avatar: "https://i.ibb.co/23HXm5jb/2026-10-05-171326.png" },
-    { name: "Neverst (Назар)", avatar: "https://i.ibb.co/S48rRQvd/2026-10-05-171354.png" },
-    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" },
-    { name: "Charkagryz (Егор)", avatar: "https://i.ibb.co/yBY1KdJX/2026-10-05-171454.png" },
-    { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" }
-  ],
-  "AFK года": [
-    { name: "Neverst (Назар)", avatar: "https://i.ibb.co/S48rRQvd/2026-10-05-171354.png" },
-    { name: "Пирожок (Степан)", avatar: "https://i.ibb.co/Zzp13zWY/2026-10-05-173207.png" },
-    { name: "Maktraxer (Артём старший)", avatar: "https://i.ibb.co/Gvc0KhBY/2026-10-05-171405.png" },
-    { name: "FrozEn (Арсений)", avatar: "https://i.ibb.co/tpkhwdCP/images.png" },
-    { name: "Тiмур (Тимур)", avatar: "https://i.ibb.co/JFgTmQ8b/2026-10-05-171422.png" }
-  ],
-  "Бот года": [
-    { name: "Обезьянки-бот", avatar: "https://i.ibb.co/Ngn0f23b/2026-11-28-180308.png" },
-    { name: "Dyno", avatar: "https://i.ibb.co/F4Xz5khC/2026-11-28-180351.png" },
-    { name: "Музыка из ВКонтакте", avatar: "https://i.ibb.co/mr3dP31N/2026-11-28-180439.png" }
-  ],
-  "Роблокс-режим года": [
-    { name: "Skibi defense", avatar: "https://i.ibb.co/HMs1S1D/no-Filter.webp", isGame: true },
-    { name: "Alliance Tower Defense", avatar: "https://i.ibb.co/HTB1fGMR/no-Filter.webp", isGame: true },
-    { name: "Jujutsu shenanigans", avatar: "https://i.ibb.co/vxszjKRz/11.webp", isGame: true },
-    { name: "Rivals", avatar: "https://i.ibb.co/VcgC6XKD/111no-Filter.webp", isGame: true },
-    { name: "Toilet Tower Defense", avatar: "https://i.ibb.co/rKYbDGBR/n22o-Filter.webp", isGame: true },
-    { name: "DOORS", avatar: "https://i.ibb.co/XrGbpQDR/n12o-Filter.webp", isGame: true }
-  ],
-  "Тик токер года": [
-    { name: "MrAdiviK (Артём младший)", avatar: "https://i.ibb.co/FqXcFS4Q/2026-10-05-171530.png" },
-    { name: "FACTOVSKII (Даня)", avatar: "https://i.ibb.co/G4cmC5jD/2026-10-05-171503.png" },
-    { name: "Dark Angel (Сагит)", avatar: "https://i.ibb.co/ksD4C14h/2026-10-05-171434.png" },
-    { name: "Медуза (Никита)", avatar: "https://i.ibb.co/Xkzz45Km/avatars-t3y0nyd-KNL8ap6-No-f7bl6w-t1080x1080.jpg" }
-  ]
-};
-
-/* Описания номинаций */
-const nominationDescriptions = {
-  "ZV KING": "Король всего сервера ZV DS, тот человек, который поднял этот сервер с колен.",
-  "Фейл года": "Тупость данного человека невозможно было забыть.",
-  "Роблоксер года": "Человек, который провёл в этой игре более 70% времени, находясь в голосовом чате.",
-  "Харизма года": "Человек, от юмора которого чуть ли не рвались животы.",
-  "Майнкрафтер года": "Человек, который строил своё настроение лишь на кубах, проводя в этой игре огромное количество времени.",
-  "КСер года": "Симпл среди всех остальных в сфере стрелка, проведя довольно большое количество времени в игре Counter Strike 2.",
-  "Мультигеймер года": "Человек, исследовавший просторы различных игр на протяжении всего года.",
-  "Игра года": "Игра, о которой знал весь сервер, не увидеть, что в эту игру кто то играет нельзя было заметить.",
-  "Актив года": "Человек, который как не зайдёшь с кем то поболтать — он там.",
-  "AFK года": "Человек, который находится на сервере, но сам не знает, что он там есть.",
-  "Бот года": "Бот, которого использовали очень часто.",
-  "Роблокс-режим года": "Режим, в который играли участники сервера слишком много.",
-  "Тик токер года": "Тот, чьи видео разлетелись по всему серверу и не оставили никого равнодушным."
-};
-
-const EXTRA_NOMINATIONS = ["AFK года", "Бот года", "Роблокс-режим года", "Тик токер года"];
-
-const NOMINATION_ORDER = Object.keys(nomineesDatabase);
-
-function getNominationIndex(category){ return NOMINATION_ORDER.indexOf(category); }
-
-const LS_VOTES = "zvawards_my_votes";
-const LS_USER = "zvawards_user";
-function voteStorageKey(){return LS_VOTES+':'+(currentUser?currentUser.email.toLowerCase():'guest');}
-function loadMyVotes(){try{return JSON.parse(localStorage.getItem(voteStorageKey())||'{}');}catch{return {};}}
-function saveMyVotes(v){try{localStorage.setItem(voteStorageKey(),JSON.stringify(v));}catch{}}
-userVotes={};
-
-let toastTimer = null;
-function showToast(msg, type){
-  type = type || "error";
-  const t = document.getElementById("toast");
-  t.textContent = msg; t.className = "toast " + type;
-  requestAnimationFrame(()=>t.classList.add("active"));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>t.classList.remove("active"), 4200);
-  if(type === "success") SoundFX.success();
-  else if(type === "error") SoundFX.error();
-}
-function scrollToNominations(){ SoundFX.whoosh(); document.getElementById("voting-section").scrollIntoView({behavior:"smooth"}); }
-
-/* ===== Google Auth ===== */
-let googleInitialized = false;
-function initGoogle(){
-  if(googleInitialized) return;
-  if(!window.google || !google.accounts) return;
-  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleCredential, auto_select: false, cancel_on_tap_outside: true });
-  googleInitialized = true;
-}
-function onAuthClick(){
-  if(currentUser){ toggleProfileMenu(); return; }
-  SoundFX.click();
-  if(!window.google || !google.accounts){ showToast("Google API ещё загружается...", "error"); return; }
-  initGoogle();
-  google.accounts.id.prompt((n)=>{ if(n.isNotDisplayed() || n.isSkippedMoment()) renderFallbackGoogleButton(); });
-}
-function renderFallbackGoogleButton(){
-  let holder = document.getElementById("g-fallback");
-  if(!holder){ holder = document.createElement("div"); holder.id = "g-fallback"; holder.style.position = "fixed"; holder.style.top = "140px"; holder.style.right = "16px"; holder.style.zIndex = "1000"; holder.style.padding = "16px"; holder.style.background = "#eee4d0"; document.body.appendChild(holder); }
-  holder.innerHTML = "";
-  google.accounts.id.renderButton(holder, { type:"standard", theme:"outline", size:"large", width:300 });
-  const close=document.createElement('button');close.textContent='Закрыть';close.onclick=()=>holder.remove();holder.appendChild(close);
-}
-function parseJwt(token){
-  const base64Url = token.split(".")[1];
-  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
-  const jsonPayload = decodeURIComponent(atob(base64).split("").map(c => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2)).join(""));
-  return JSON.parse(jsonPayload);
-}
-async function handleGoogleCredential(response){
-  try{
-    const payload=parseJwt(response.credential);
-    googleCredential=response.credential;
-    currentUser={name:payload.name||payload.email,email:payload.email,picture:payload.picture||''};
-    votesRevision++;
-    localStorage.setItem(LS_USER,JSON.stringify(currentUser));
-    userVotes=loadMyVotes();updateAuthUI();renderAllNominationCards();
-    await syncVotesFromServer();
-  }catch(e){showToast('Ошибка входа через Google. Повторите вход.');}
-}
-async function syncVotesFromServer(){
-  if(!currentUser || !googleCredential)return;
-  const account=currentUser,revision=votesRevision;
-  const r=await callAPI('getVotes',{});
-  if(currentUser!==account || revision!==votesRevision)return;
-  if(r.ok && r.votes){userVotes=r.votes;saveMyVotes(userVotes);renderAllNominationCards();if(currentNomination)renderNominees(currentNomination);showToast('Вход подтверждён, голоса восстановлены.','success');}
-  else showToast('Не удалось прочитать голоса: '+(r.error||'Нет ответа сервера')+' Сохранённый выбор не удалён.');
-}
-function askLogout(){closeProfileMenu();openModal('logout-modal');}
-function confirmLogout(){closeModal('logout-modal');doLogout();}
-function doLogout(){
-  googleCredential='';votesRevision++;currentUser=null;
-  localStorage.removeItem(LS_USER);userVotes={};
-  updateAuthUI();renderAllNominationCards();
-  if(currentNomination)renderNominees(currentNomination);
-  if(window.google && google.accounts)google.accounts.id.disableAutoSelect();
-  showToast('Вы вышли. Голоса сохранены на сервере.','info');
-}
-function updateAuthUI(){
-  const txt = document.getElementById("auth-btn-text");
-  const btn = document.getElementById("google-login-btn");
-  const icon = document.getElementById("auth-icon");
-  const chevron = document.getElementById("auth-chevron");
-  btn.classList.remove("opened");
-  closeProfileMenu();
-  if(currentUser){
-    txt.textContent = currentUser.name;
-    btn.classList.add("logged-in");
-    let img = btn.querySelector("img.auth-mini-avatar");
-    if(!img){ img = document.createElement("img"); img.className = "auth-mini-avatar"; img.referrerPolicy = "no-referrer"; btn.insertBefore(img, txt); }
-    img.src = currentUser.picture || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23444'/></svg>";
-    if(icon) icon.style.display = "none";
-    if(chevron) chevron.style.display = "";
-    const profileAvatar=document.getElementById("profile-avatar");
-    profileAvatar.src=img.src;profileAvatar.hidden=false;
-    profileAvatar.onerror=()=>{profileAvatar.hidden=true;};
-    document.getElementById("profile-name").textContent = currentUser.name;
-    document.getElementById("profile-email").textContent = currentUser.email;
-  } else {
-    txt.textContent = "Войти через Google";
-    btn.classList.remove("logged-in");
-    const oldImg = btn.querySelector("img.auth-mini-avatar");
-    if(oldImg) oldImg.remove();
-    if(icon) icon.style.display = "";
-    if(chevron) chevron.style.display = "none";
-  }
-}
-function toggleProfileMenu(){
-  SoundFX.click();
-  const menu = document.getElementById("profile-menu");
-  const btn = document.getElementById("google-login-btn");
-  const willOpen = !menu.classList.contains("active");
-  menu.classList.toggle("active", willOpen);
-  btn.classList.toggle("opened", willOpen);
-}
-function closeProfileMenu(){
-  document.getElementById("profile-menu").classList.remove("active");
-  document.getElementById("google-login-btn").classList.remove("opened");
-}
-document.addEventListener("click", (e)=>{
-  const menu = document.getElementById("profile-menu");
-  const btn = document.getElementById("google-login-btn");
-  if(!menu || !btn) return;
-  if(!menu.classList.contains("active")) return;
-  if(menu.contains(e.target) || btn.contains(e.target)) return;
-  closeProfileMenu();
-});
-
-/* ===== Модалки ===== */
-function openModal(id){ const m = document.getElementById(id); if(m) m.classList.add("active"); }
-function closeModal(id){ const m = document.getElementById(id); if(m) m.classList.remove("active"); }
+/* ===== Заглушки для функций авторизации ===== */
+function onAuthClick(){ /* можно оставить пустым или показать тост */ }
+function askLogout(){ /* можно оставить пустым */ }
+function confirmLogout(){ /* можно оставить пустым */ }
+function closeModal(id){ const el = document.getElementById(id); if(el) el.classList.remove('active'); }
 function handleModalBg(e, id){ if(e.target.id === id) closeModal(id); }
-function showZvClubConfirm(){ SoundFX.click(); openModal("zv-club-modal"); }
-function goToZvClub(){ window.open("https://zv-club.example.com", "_blank"); closeModal("zv-club-modal"); }
-function mascotClick(){ SoundFX.random(); }
 
-/* ===== Рендер карточек номинаций (выбранный номинант) ===== */
-function cardIdFor(category){
-  return "card-" + category.replace(/[\s\-]/g, "");
-}
-function renderAllNominationCards(){
-  NOMINATION_ORDER.forEach(category => {
-    const card = document.getElementById(cardIdFor(category));
-    if(!card) return;
-    const chosenName = userVotes[category];
-    const mini = card.querySelector(".selected-nominee-mini");
-    if(!mini) return;
-    if(chosenName){
-      const nominee = (nomineesDatabase[category] || []).find(n => n.name === chosenName);
-      if(nominee){
-        const img = mini.querySelector(".selected-nominee-avatar");
-        const nm = mini.querySelector(".selected-nominee-name");
-        if(img){ img.src = nominee.avatar; img.alt = nominee.name; img.hidden = false; img.onerror = ()=>{ img.hidden = true; }; }
-        if(nm) nm.textContent = nominee.name;
-        card.classList.add("has-selection");
-        return;
-      }
-    }
-    card.classList.remove("has-selection");
-  });
-}
-
-/* ===== Открытие номинации ===== */
-function openNomination(category){
-  // Каталог доступен без входа; отправка голоса требует Google.
-  SoundFX.open();
-  currentNomination = category;
-  const modal = document.getElementById("nomination-modal");
-  const isExtra = EXTRA_NOMINATIONS.includes(category);
-  modal.classList.toggle("extra-theme", isExtra);
-  renderNominationModal(category);
-  modal.classList.add("active");
-}
-
-function renderNominationModal(category){
-  const title = document.getElementById("modal-category-title");
-  const subtitle = document.getElementById("modal-category-subtitle");
-  const desc = document.getElementById("modal-category-description");
-  const container = document.getElementById("nominees-container");
-
-  title.textContent = category;
-  title.classList.toggle("king-title", category === "ZV KING");
-  subtitle.innerHTML = 'Выберите одного номинанта. <b class="gold">1 голос</b> на номинацию.';
-  desc.textContent = nominationDescriptions[category] || "";
-
-  renderNominees(category);
-  updateModalNav();
-}
-
-function renderNominees(category){
-  const container = document.getElementById("nominees-container");
-  container.innerHTML = "";
-  const nominees = nomineesDatabase[category] || [];
-  const chosen = userVotes[category] || null;
-
-  nominees.forEach((nominee, idx) => {
-    const card = document.createElement("div");
-    card.className = "nominee-card" + (nominee.isGame ? " game-card" : "");
-    if(category === "ZV KING") card.classList.add("king-nominee");
-    if(chosen && chosen === nominee.name) card.classList.add("chosen");
-    if(chosen && chosen !== nominee.name) card.classList.add("locked");
-
-    let avatarHTML;
-    if(nominee.isGame){
-      avatarHTML = `<div class="nominee-avatar game-banner"><img src="${nominee.avatar}" alt="" aria-label="${escapeAttr(nominee.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('image-unavailable')"></div>`;
-    } else {
-      avatarHTML = `<div class="nominee-avatar"><img src="${nominee.avatar}" alt="" aria-label="${escapeAttr(nominee.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('image-unavailable')"></div>`;
-    }
-
-    let actionsHTML;
-    if(chosen === nominee.name){
-      actionsHTML = `<button class="vote-action-btn cancel-btn" type="button" onclick="cancelVote('${escapeAttr(category)}','${escapeAttr(nominee.name)}')"><i class="fa-solid fa-xmark"></i> ОТМЕНИТЬ</button>`;
-    } else if(chosen){
-      actionsHTML = `<button class="vote-action-btn" type="button" disabled>ЗАБЛОКИРОВАНО</button>`;
-    } else {
-      actionsHTML = `<button class="vote-action-btn" type="button" onclick="castVote('${escapeAttr(category)}','${escapeAttr(nominee.name)}')"><i class="fa-solid fa-feather"></i> ВЫБРАТЬ</button>`;
-    }
-
-    card.innerHTML = `${avatarHTML}<div class="nominee-name">${nominee.name}</div><div class="vote-actions">${actionsHTML}</div>`;
-    container.appendChild(card);
-  });
-}
-
-function escapeAttr(s){ return String(s).replace(/'/g, "\\'").replace(/"/g, "&quot;"); }
-
-/* ===== Голосование ===== */
-let voteBusy = false;
-let votesRevision = 0;
-async function mutateVote(action,category,nominee){
-  if(!currentUser || !googleCredential){showToast('Войдите через Google для подтверждения голоса.');return;}
-  if(voteBusy)return;
-  const account=currentUser,revision=++votesRevision;
-  voteBusy=true;
-  document.querySelectorAll('.vote-actions button').forEach(b=>b.disabled=true);
-  showToast(action==='vote'?'Отправляем голос…':'Отменяем голос…','info');
-  try{
-    const r=await callAPI(action,{category,nominee});
-    if(currentUser!==account || revision!==votesRevision)return;
-    if(r.ok && r.votes){userVotes=r.votes;saveMyVotes(userVotes);renderAllNominationCards();showToast(action==='vote'?'Голос учтён!':'Голос отменён', 'success');}
-    else showToast(r.error || 'Не удалось получить подтверждение. Повторите запрос.');
-  }finally{voteBusy=false;if(currentNomination)renderNominees(currentNomination);}
-}
-async function castVote(category,nomineeName){return mutateVote('vote',category,nomineeName);}
-async function cancelVote(category,nomineeName){return mutateVote('delete',category,nomineeName);}
-
-/* ===== Навигация по номинациям ===== */
-function updateModalNav(){
-  const idx = getNominationIndex(currentNomination);
-  const total = NOMINATION_ORDER.length;
-  const info = document.getElementById("modal-nav-info");
-  if(info) info.innerHTML = `Номинация <b>${idx + 1}</b> из <b>${total}</b>`;
-
-  const prevBtn = document.getElementById("modal-prev-btn");
-  const nextBtn = document.getElementById("modal-next-btn");
-  if(prevBtn) prevBtn.disabled = idx <= 0;
-  if(nextBtn){
-    if(idx >= total - 1){
-      nextBtn.classList.remove("next-btn");
-      nextBtn.classList.add("finish-btn");
-      nextBtn.innerHTML = '<i class="fa-solid fa-check"></i> ЗАВЕРШИТЬ';
-    } else {
-      nextBtn.classList.add("next-btn");
-      nextBtn.classList.remove("finish-btn");
-      nextBtn.innerHTML = 'ДАЛЕЕ <i class="fa-solid fa-arrow-right"></i>';
-    }
-  }
-}
-
-function navigateNomination(dir){
-  const idx = getNominationIndex(currentNomination);
-  const total = NOMINATION_ORDER.length;
-  if(dir === 1 && idx >= total - 1){
-    // Завершить
-    SoundFX.success();
-    closeModal("nomination-modal");
-    showToast("Вы просмотрели все номинации!", "success");
-    return;
-  }
-  const nextIdx = idx + dir;
-  if(nextIdx < 0 || nextIdx >= total) return;
-  SoundFX.click();
-  currentNomination = NOMINATION_ORDER[nextIdx];
-  const modal = document.getElementById("nomination-modal");
-  modal.classList.toggle("extra-theme", EXTRA_NOMINATIONS.includes(currentNomination));
-  renderNominationModal(currentNomination);
-  // Анимация
-  const list = document.getElementById("nominees-container");
-  list.classList.remove("slide-from-right", "slide-from-left");
-  void list.offsetWidth;
-  list.classList.add(dir > 0 ? "slide-from-right" : "slide-from-left");
-}
-
-/* ===== Инициализация ===== */
-document.addEventListener("DOMContentLoaded", () => {
-  const stored = localStorage.getItem(LS_USER);
-  if(stored){
-    try{
-      const previousUser=JSON.parse(stored);
-      if(previousUser.email)document.getElementById('auth-btn-text').textContent='Войти снова через Google';
-    }catch(e){}
-  }
-  renderAllNominationCards();
-
-  // Google init
-  const tryInit = setInterval(()=>{
-    if(window.google && google.accounts){
-      initGoogle();
-      clearInterval(tryInit);
-    }
-  }, 300);
-  setTimeout(()=>clearInterval(tryInit), 10000);
-});
+/* Примечание: номинации, модалки и логика голосования полностью удалены,
+   так как голосование закрыто. */
 </script>
 </body>
 </html>
